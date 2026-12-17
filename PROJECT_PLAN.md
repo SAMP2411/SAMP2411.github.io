@@ -107,7 +107,7 @@ Replaced the monogram box with a compact typographic wordmark and the decorative
 
 ## M10 — VLA identity and motion direction
 
-Status: Implemented in source and static output; awaiting review and live browser verification.
+Status: Live implementation verified on 17 December 2026; motion pause control and conceptual-scene labeling verified. Final reduced-motion check is recorded in M11.
 
 - Keep the graphite/cyan robotics-lab theme, but add an editorial VLA hero and original humanoid interaction illustration.
 - Include three visible stages—vision, interpretation and action—with a restrained reach/scan loop.
