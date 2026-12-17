@@ -1,4 +1,4 @@
-/* Pause decorative motion when requested, offscreen, or in a hidden tab. */
+/* Motion is opt-in after load, pauseable, offscreen-aware and reduced-motion safe. */
 (() => {
   'use strict';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,10 +19,7 @@
     if (reduced.addEventListener) reduced.addEventListener('change', update);
     else reduced.addListener(update);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => {
-        inView = entries[0].isIntersecting;
-        update();
-      }, { threshold: 0.05 }).observe(scene);
+      new IntersectionObserver(entries => { inView = entries[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(scene);
     }
     update();
     scene.classList.add('scene-ready');

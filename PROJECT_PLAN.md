@@ -2,7 +2,7 @@
 
 Owner: Samarth Patel. Implementation coordinated across portfolio strategy, robotics audit, information architecture, UI/UX, robotics motion, frontend architecture, performance/accessibility, technical writing, visual assets, and QA specialists.
 
-Last updated: 16 September 2026.
+Last updated: 17 December 2026.
 
 ## Goal and constraints
 
@@ -103,3 +103,19 @@ Verified production directly: four-column grid and 96 × 96px thumbnails confirm
 ## Recruiter-first hero refinement
 
 Replaced the monogram box with a compact typographic wordmark and the decorative boxed robotics scene with three direct evidence links. The name uses a single normal space, without line-break tricks. Role, degree, location, core stack, résumé and contact are visible together. Recruiter review criteria: identify specialization, academic context, technical evidence and a next action from the first screen. All project routes and existing image assets are retained; no new assets generated.
+
+
+## M10 — VLA identity and motion direction
+
+Status: Implemented in source and static output; awaiting review and live browser verification.
+
+- Keep the graphite/cyan robotics-lab theme, but add an editorial VLA hero and original humanoid interaction illustration.
+- Include three visible stages—vision, interpretation and action—with a restrained reach/scan loop.
+- Keep the illustration clearly labelled conceptual; it is not hardware evidence or live telemetry.
+- Add a pause control, offscreen pause, tab-visibility pause and `prefers-reduced-motion` behavior.
+- Restore the B. Braun role using the owner-provided VLA framing and the existing department wording; do not add unverified performance claims or specific project details.
+- Keep source generation (`scripts/build_site.py`) aligned with the published static pages.
+
+## M11 — Validation and publication
+
+Acceptance checks: generator output matches the static homepage; no broken assets or console errors; responsive layout at desktop/tablet/mobile; reduced-motion and pause controls work; experience and résumé display the same role; GitHub Actions passes; deployed homepage verified in a browser.
