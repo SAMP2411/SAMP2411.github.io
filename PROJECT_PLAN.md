@@ -118,4 +118,4 @@ Status: Implemented in source and static output; awaiting review and live browse
 
 ## M11 — Validation and publication
 
-Acceptance checks: generator output matches the static homepage; no broken assets or console errors; responsive layout at desktop/tablet/mobile; reduced-motion and pause controls work; experience and résumé display the same role; GitHub Actions passes; deployed homepage verified in a browser.
+Acceptance checks: generator output matches the static homepage; no broken assets or console errors; responsive layout at desktop/tablet/mobile; reduced-motion and pause controls work; experience and résumé display the same role; GitHub Actions passes on a runner compatible with the pinned Playwright version; deployed homepage verified in a browser.
