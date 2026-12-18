@@ -9,7 +9,7 @@
 - **Motion role pass:** GSAP/ScrollTrigger, Lenis and shared scroll state in `src/motion/`.
 - **Frontend role pass:** responsive App Router pages, Quick View, project case studies, CV and contact routes.
 - **Performance/A11y role pass:** reduced-motion and mobile fallbacks, documented audits and outstanding performance constraints.
-- **QA role pass:** build, lint, typecheck, and 12 desktop/mobile Playwright checks.
+- **QA role pass:** build, lint, typecheck, and 14 desktop/mobile Playwright checks.
 - **Red-Team role pass:** recruiter path review and outstanding major findings in `docs/red-team-report.md`.
 
 ## Run locally
@@ -29,4 +29,5 @@ The project targets Vercel. Connect the repository and deploy branch `v2` as a p
 See `docs/open-todos.md`. The CV PDF, preferred portrait, availability date, domain/analytics preference and project evidence/source links need confirmation. The LCP budget and 60 fps gate remain unverified or missed; the full scroll choreography is incomplete.
 
 ## Verification
-`pnpm lint`, `pnpm typecheck`, `pnpm build`, and 12 Playwright tests passed. Latest recorded Lighthouse mobile scores: 93 Performance, 96 Accessibility, 100 SEO; LCP 2.9 s (fails the <2.5 s budget), CLS 0. See `docs/performance.md` and `reports/` for the audit output.
+`pnpm lint`, `pnpm typecheck`, `pnpm build`, and 14 Playwright tests passed. Latest recorded Lighthouse mobile scores: 93 Performance, 96 Accessibility, 100 SEO; LCP 2.9 s (fails the <2.5 s budget), CLS 0. See `docs/performance.md` and `reports/` for the audit output.
+

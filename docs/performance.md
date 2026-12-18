@@ -10,7 +10,7 @@
 ## Measured build facts
 - Next production build reports 165 KB first-load JavaScript for the homepage (framework-reported size, not gzip transfer size).
 - The current procedural humanoid, AMR and manipulator are low-poly primitives, with no downloaded model assets. Scene code is dynamically loaded.
-- 12 Playwright desktop and Pixel-sized Chrome emulation tests passed. Coverage includes recruiter path, Quick View, project details, reduced motion, horizontal overflow, and homepage console errors.
+- 14 Playwright desktop and Pixel-sized Chrome emulation tests passed. Coverage includes recruiter path, Quick View, project details, reduced motion, horizontal overflow, homepage console errors, and sticky project-card stacking.
 - Final production Lighthouse mobile run: Performance 93, Accessibility 96, SEO 100, LCP 2.9 s, CLS 0. The numerical LCP budget is missed (target <2.5 s). The immediate repeat attempt failed before first contentful paint (Chrome returned `NO_FCP`); this is not evidence that the metric passes. The recorded 2.9 s result remains the measured value.
 - No physical-device WebGL frame-rate profiling was available. 60 fps is unverified and is not claimed.
 
@@ -19,4 +19,5 @@
 - CV PDF is missing; the CV page clearly shows its link is pending. Do not publish as a finished portfolio until supplied.
 - Profile portrait and project images were retained from the previous repository tree. Confirm they remain the preferred assets.
 - `prefers-reduced-motion` fallback was visually checked in the local preview. The full motion path was not hardware-profiled.
+
 

@@ -7,3 +7,5 @@ test("reduced motion presents all content without a WebGL canvas",async({page})=
 
 
 test("homepage loads without browser errors",async({page})=>{const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});await page.goto("/");await expect(page.getByRole("heading",{name:/Samarth/})).toBeVisible();await expect.poll(()=>errors).toEqual([]);});
+test("project cards use the sticky scroll stack",async({page})=>{await page.goto("/");const cards=page.locator(".projects-stack .project-card");await expect(cards).toHaveCount(6);await expect(cards.nth(0)).toHaveCSS("position","sticky");await expect(cards.nth(5)).toHaveAttribute("style",/--stack-index:5/);});
+

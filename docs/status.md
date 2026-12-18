@@ -55,3 +55,9 @@
 - Red-team review found three open major items: visual choreography remains incomplete, LCP/60 fps gate is unmet or unverified, and CV PDF is missing.
 - CI now installs the lockfile's pnpm 11.25.0 version.
 - The site is not release-ready; details and blockers are in `docs/red-team-report.md` and `docs/open-todos.md`.
+
+## Phase 4 follow-up — project stack and browser error — 2026-12-18
+- Added scroll-stacked project cards for desktop and mobile, plus a stack regression check.
+- Added the missing site icon that caused a desktop 404 console error.
+- Fresh production build, lint and typecheck pass; all 14 desktop/mobile browser tests pass, including zero homepage console errors.
+- The previously recorded Lighthouse LCP 2.9 s, missing CV, incomplete full-scene choreography and unverified 60 fps remain release blockers.
