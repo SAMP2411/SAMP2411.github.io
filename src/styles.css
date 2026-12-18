@@ -153,10 +153,8 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+html[data-motion="on"] {
+  scroll-behavior: smooth;
 }
 
 /* Editorial display serif. */
@@ -227,12 +225,10 @@
   }
 }
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rise {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 32%;
-    }
+  html[data-motion="on"] .rise {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
   }
 }
 

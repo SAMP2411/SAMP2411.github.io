@@ -12,6 +12,7 @@ const CHAPTERS = [
 const ANNOTATION = ["object · unresolved", "“pick up the sphere”", "grasp → lift"];
 
 type Mode = "poster" | "live" | "static";
+const MOTION_STORAGE_KEY = "portfolio-motion-v2";
 
 /** One pinned scene runs continuously beneath the three sections. */
 export function Stage({ children }: { children: ReactNode }) {
@@ -23,21 +24,11 @@ export function Stage({ children }: { children: ReactNode }) {
   const sceneRef = useRef<PhaseScene | null>(null);
   const [mode, setMode] = useState<Mode>("poster");
   const [phase, setPhase] = useState(2);
-  const [override, setOverride] = useState<boolean | null>(null);
-  const [reduced, setReduced] = useState(false);
+  const [motionOn, setMotionOn] = useState(true);
 
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(query.matches);
-    const saved = sessionStorage.getItem("portfolio-motion");
-    if (saved) setOverride(saved === "on");
-    const onChange = (event: MediaQueryListEvent) => {
-      setReduced(event.matches);
-      setOverride(null);
-      sessionStorage.removeItem("portfolio-motion");
-    };
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    const saved = sessionStorage.getItem(MOTION_STORAGE_KEY);
+    if (saved) setMotionOn(saved === "on");
   }, []);
 
   useEffect(() => {
@@ -70,7 +61,7 @@ export function Stage({ children }: { children: ReactNode }) {
         const scene = createPhaseScene(canvas, {
           label: labelRef.current,
           sweep: sweepRef.current,
-          reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+          reduced: false,
           onPhase: setPhase,
           onReady: () => setMode("live"),
           onLost: () => setMode("static"),
@@ -94,15 +85,14 @@ export function Stage({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const enabled = override ?? !reduced;
-    document.documentElement.dataset["motion"] = enabled ? "on" : "off";
-    sceneRef.current?.setReduced(!enabled);
+    document.documentElement.dataset["motion"] = motionOn ? "on" : "off";
+    sceneRef.current?.setReduced(!motionOn);
     return () => { delete document.documentElement.dataset["motion"]; };
-  }, [override, reduced, mode]);
-  const enabled = override ?? !reduced;
+  }, [motionOn, mode]);
   const toggleMotion = () => {
-    setOverride(!enabled);
-    sessionStorage.setItem("portfolio-motion", enabled ? "off" : "on");
+    const next = !motionOn;
+    setMotionOn(next);
+    sessionStorage.setItem(MOTION_STORAGE_KEY, next ? "on" : "off");
   };
 
   const live = mode === "live";
@@ -155,7 +145,7 @@ export function Stage({ children }: { children: ReactNode }) {
           <div className="motion-bar flex flex-wrap items-center gap-2">
             <ol className="meta flex min-w-0 gap-x-4 text-[11px] sm:text-xs" aria-label="Sequence">
               {CHAPTERS.map((chapter, i) => {
-                const on = live && enabled && phase === i;
+                const on = live && motionOn && phase === i;
                 return (
                   <li key={chapter.n} className={`transition-colors duration-500 ${on ? "text-foreground" : "text-foreground/45"}`}>
                     <span className={`mr-1 ${on ? (i === 2 ? "text-signal" : "text-primary") : ""}`}>{chapter.n}</span>
@@ -170,10 +160,10 @@ export function Stage({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={toggleMotion}
-                aria-label="Motion" aria-pressed={enabled}
+                aria-label="Motion" aria-pressed={motionOn}
                 className="smoked inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] transition-colors hover:border-foreground/60 disabled:cursor-not-allowed disabled:text-muted-foreground"
               >
-                {!enabled ? (
+                {!motionOn ? (
                   <>
                     <Play className="size-3" aria-hidden /> Motion off
                   </>
@@ -184,7 +174,7 @@ export function Stage({ children }: { children: ReactNode }) {
                 )}
                 <span className="sr-only"> 3D sequence</span>
               </button>
-            {live && enabled && (
+            {live && motionOn && (
               <button
                 type="button"
                 onClick={replay}
