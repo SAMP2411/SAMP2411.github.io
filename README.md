@@ -1,6 +1,6 @@
-# Samarth Patel — local portfolio
+# Samarth Patel — portfolio
 
-This is a local Git repository containing an isolated copy of the portfolio app. It has no GitHub remote and does not publish to Lovable or the live site. The app is a React + TypeScript + TanStack Start project built with Vite.
+The app is a React + TypeScript + TanStack Start project built with Vite. Its source is kept alongside the generated static site in this repository.
 
 ## Run locally
 
@@ -11,7 +11,11 @@ npm install
 npm run dev
 ```
 
-`npm install` needs a connection the first time (or a populated npm cache); runtime fonts and displayed image assets are checked into `public/assets/`. The page may still link outward to case studies, source repositories, résumé and email when those links are selected.
+`npm install` needs a connection the first time (or a populated npm cache); runtime fonts and displayed image assets are checked into `public/assets/`. Existing project case studies are in `public/project/` and are served from this site.
+
+## Publish
+
+GitHub Pages serves the repository root on `main`. After changing the app, run `npm run build`, then copy the contents of `.output/public/` into the repository root and commit both the source and generated files. The build workflow checks that the static output can be generated.
 
 ## Verify
 
