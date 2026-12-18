@@ -82,7 +82,8 @@ function ProjectStack() {
 
 function Feature({ plate }: { plate: Plate }) {
   const project = projectBySlug(plate.slug);
-  const paper = plate.treatment === "paper";
+  const destination = project.source ?? project.url;
+  const external = Boolean(project.source);
   return (
     <article className="project-card"
       onPointerMove={({currentTarget: card, clientX, clientY, pointerType}) => {
@@ -96,57 +97,37 @@ function Feature({ plate }: { plate: Plate }) {
       }}
       onPointerLeave={({currentTarget}) => currentTarget.removeAttribute("style")}
     >
-      <figure>
-        <div className="relative overflow-hidden rounded-sm">
-          {paper ? (
-            <div className="aspect-[5/2] bg-paper p-2 sm:aspect-[16/9] sm:p-3">
-              <img
-                src={plate.src}
-                alt={plate.alt}
-                width={plate.width}
-                height={plate.height}
-                loading="lazy"
-                className="size-full object-contain mix-blend-multiply"
-              />
+      <a
+        href={destination}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noreferrer" : undefined}
+        className="project-card-link"
+        aria-label={`${project.title}: ${project.scope} Open ${external ? "project source" : "case study"}.`}
+      >
+        <div className="project-card-inner">
+          <div className="project-card-face project-card-front">
+            <img src={plate.src} alt={plate.alt} width={plate.width} height={plate.height} loading="lazy" />
+            <span className="project-card-kind meta">{plate.kind}</span>
+            <div className="project-card-title">
+              <p className="meta">{project.category} <span aria-hidden="true">·</span> {project.timeline}</p>
+              <h3 className="display">{project.title}</h3>
+              <span className="project-card-hint">Hover to explore <span aria-hidden="true">↗</span></span>
             </div>
-          ) : (
-            <img
-              src={plate.src}
-              alt={plate.alt}
-              width={plate.width}
-              height={plate.height}
-              loading="lazy"
-              className="aspect-[5/2] w-full object-cover brightness-[0.78] contrast-[1.08] grayscale sm:aspect-[16/9]"
-            />
-          )}
-          <span className="meta smoked absolute left-3 top-3 rounded-full px-2.5 py-1 text-[11px] text-foreground">{plate.kind}</span>
+            <p className="project-card-mobile-summary">{project.scope} <span>Tap to open project ↗</span></p>
+          </div>
+          <div className="project-card-face project-card-back" aria-hidden="true">
+            <div className="project-card-back-top"><Status project={project} /><span className="meta">{project.statusNote}</span></div>
+            <div>
+              <p className="meta">The work</p>
+              <h3 className="display">{project.title}</h3>
+              <p className="project-card-scope">{project.scope}</p>
+              <p className="project-card-role"><strong>My contribution</strong><br />{project.role}</p>
+              <ul className="project-card-tags">{project.stack.slice(0, 5).map((tag) => <li key={tag}>{tag}</li>)}</ul>
+            </div>
+            <span className="project-card-open">{external ? "Open project source" : "Read case study"} <ArrowUpRight aria-hidden /></span>
+          </div>
         </div>
-        <figcaption className="mt-1.5 text-sm text-muted-foreground sm:mt-2">{plate.note}</figcaption>
-      </figure>
-
-      <div className="project-copy">
-      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[15px] sm:mt-5">
-        <Status project={project} />
-        <span className="text-muted-foreground">
-          {project.statusNote}
-          <span className="max-sm:hidden"> · {project.timeline}</span>
-        </span>
-      </p>
-      <h3 className="display mt-1.5 text-balance text-[1.75rem] leading-[1.04] sm:mt-2 sm:text-[2.5rem]">{project.title}</h3>
-      <p className="mt-2 max-w-xl text-base leading-normal sm:mt-3 sm:text-[17px] sm:leading-relaxed">{project.scope}</p>
-      <p className="mt-1.5 max-w-xl text-base leading-normal text-muted-foreground sm:mt-2 sm:text-[17px] sm:leading-relaxed">
-        <span className="text-foreground">My part — </span>
-        {project.role}
-      </p>
-      <p className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] sm:mt-4">
-        <a href={project.url} target="_blank" rel="noreferrer" className="ulink inline-flex items-center gap-1 font-medium">
-          Case study
-          <span className="sr-only">: {project.title}</span>
-          <ArrowUpRight className="size-4" aria-hidden />
-        </a>
-        <SourceLink project={project} />
-      </p>
-      </div>
+      </a>
     </article>
   );
 }
