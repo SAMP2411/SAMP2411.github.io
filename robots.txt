@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://samp2411.github.io/sitemap.xml
