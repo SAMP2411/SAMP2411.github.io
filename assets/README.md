@@ -11,3 +11,7 @@ These files are copied from the user's public repository, `SAMP2411/SAMP2411.git
 | `vla-humanoid.svg` | `assets/vla-humanoid.svg` | Conceptual humanoid VLA scene and no-WebGL fallback; not hardware footage or a product photo. |
 
 The favicon is kept at `public/favicon.svg`, from the same portfolio repository. The page labels generated project art as illustrative. Do not present these graphics as proof of physical hardware tests.
+
+## Generated project-card images
+
+`generated/so101-pick-place.webp`, `generated/ur10-manipulation.webp`, `generated/turtlebot3-autonomy.webp` and `generated/telepresence-robot.webp` are AI-generated concept illustrations at 1672 × 941 pixels. They are visual concepts only, not photographs or evidence of completed hardware work.

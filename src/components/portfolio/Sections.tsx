@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { EMAIL, EXPERIENCE, GITHUB_URL, RESUME_URL, SITE } from "@/lib/portfolio-data";
+import { EMAIL, EXPERIENCE, GITHUB_URL, RESUME_URL, SITE, TEAM_FIT } from "@/lib/portfolio-data";
 
 export function SectionHead(props: { n: string; label: string; id: string; title: string; children?: ReactNode }) {
   return (
@@ -57,6 +57,27 @@ export function About() {
               </div>
             ))}
           </dl>
+        </div>
+        <div className="rise mt-9 border-t border-border pt-5 sm:mt-12 sm:pt-6">
+          <div className="grid gap-x-12 gap-y-3 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="meta text-primary">Recruiter fit</p>
+              <h3 id="team-fit-title" className="display mt-2 text-[clamp(2rem,4vw,3.5rem)] leading-[1.02]">
+                Where I can contribute
+              </h3>
+            </div>
+            <p className="max-w-xl text-base leading-relaxed text-muted-foreground lg:col-span-5 lg:self-end">
+              Best fit: robotics software teams connecting autonomy, AI and controls to real robot systems.
+            </p>
+          </div>
+          <ul aria-labelledby="team-fit-title" className="mt-4 grid gap-x-10 gap-y-2 sm:mt-6 sm:grid-cols-2">
+            {TEAM_FIT.map((area) => (
+              <li key={area.title} className="border-t border-border py-3 sm:py-4">
+                <h4 className="text-[17px] font-medium sm:text-lg">{area.title}</h4>
+                <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{area.evidence}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -170,7 +191,7 @@ export function Contact() {
       </div>
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm text-muted-foreground sm:px-10">
-          <p>Redesign concept — an exploration prototype, not the live site.</p>
+          <p>Robotics software across VLA, autonomy, manipulation and embedded systems.</p>
           <p>
             Facts and project media from{" "}
             <a href={SITE} target="_blank" rel="noreferrer" className="ulink text-foreground">

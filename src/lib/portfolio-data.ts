@@ -297,6 +297,25 @@ export const EXPERIENCE: Role[] = [
   },
 ];
 
+export const TEAM_FIT = [
+  {
+    title: "VLA & robot learning",
+    evidence: "Current VLA robotics work and an in-progress SO-101 pick-and-place evaluation; fit for teams connecting perception, instructions and robot actions.",
+  },
+  {
+    title: "Autonomous mobile robotics",
+    evidence: "ROS 2, Nav2, SLAM, localization, Gazebo and mobile-base integration across TurtleBot3, telepresence and inspection projects.",
+  },
+  {
+    title: "Manipulation & controls",
+    evidence: "UR10 kinematics and DLS inverse kinematics, ROS trajectory messages, camera tracking and coordinate transforms.",
+  },
+  {
+    title: "Embedded robotics platforms",
+    evidence: "Embedded Linux, Yocto/Buildroot, RAUC A/B updates, rollback, containerd and repeatable CI builds.",
+  },
+] as const;
+
 export function projectBySlug(slug: string): Project {
   const found = PROJECTS.find((x) => x.slug === slug);
   if (!found) throw new Error(`Unknown project: ${slug}`);
@@ -335,29 +354,41 @@ export const FEATURES: Plate[] = [
   {
     ...ILLUSTRATION,
     slug: "so101-robot-learning",
-    src: "/assets/ai/so101-hd.svg",
-    alt: "Scalable technical illustration for SO-101 robot learning.",
+    src: "/assets/generated/so101-pick-place.webp",
+    width: 1672,
+    height: 941,
+    kind: "AI-generated concept",
+    note: "Concept visual only; no claim of completed hardware testing.",
+    alt: "AI-generated concept image of a compact tabletop robot arm moving a colored cube between trays.",
   },
   {
     ...ILLUSTRATION,
     slug: "ur10-manipulator",
-    src: "/assets/ai/ur10-hd.svg",
-    alt: "Scalable technical illustration for UR10 manipulator control.",
+    src: "/assets/generated/ur10-manipulation.webp",
+    width: 1672,
+    height: 941,
+    kind: "AI-generated concept",
+    note: "Concept visual only; no claim of completed hardware testing.",
+    alt: "AI-generated concept image of an industrial robot manipulator moving a machined part between fixtures.",
   },
   {
     ...ILLUSTRATION,
     slug: "turtlebot3-navigation",
-    src: "/assets/ai/turtlebot3-hd.svg",
-    alt: "Scalable technical illustration for TurtleBot3 autonomous navigation.",
+    src: "/assets/generated/turtlebot3-autonomy.webp",
+    width: 1672,
+    height: 941,
+    kind: "AI-generated concept",
+    note: "Concept visual only; no claim of completed hardware testing.",
+    alt: "AI-generated concept image of a small mobile robot navigating an indoor robotics lab corridor.",
   },
   {
     slug: "telepresence-robot",
-    src: "/assets/flowcharts/telepresence-robot.svg",
-    width: 1600,
-    height: 650,
-    kind: "System flow illustration",
-    note: "Scalable architecture diagram; project media is in the case study.",
-    alt: "Scalable system flow diagram for the telepresence robot project.",
-    treatment: "paper",
+    src: "/assets/generated/telepresence-robot.webp",
+    width: 1672,
+    height: 941,
+    kind: "AI-generated concept",
+    note: "Concept visual only; not a photograph of the team-built robot.",
+    alt: "AI-generated concept image of a wheeled telepresence robot in a campus corridor.",
+    treatment: "render",
   },
 ];

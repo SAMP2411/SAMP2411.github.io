@@ -8,7 +8,7 @@ import { RESUME_URL, isFilterId, type FilterId, type GroupId } from "@/lib/portf
 
 const TITLE = "Samarth Patel — Robotics Software Engineer · VLA";
 const DESCRIPTION =
-  "Samarth Patel builds the software that turns what a robot sees and is told into what it does. Vision-language-action, manipulation, mobile autonomy and embedded Linux. M.Sc. Automation & Robotics, TU Dortmund.";
+  "Samarth Patel is a Robotics Software Engineer focused on VLA and robot learning, mobile autonomy, manipulation and controls, and embedded robotics. M.Sc. Automation & Robotics, TU Dortmund.";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { cat?: GroupId } => {

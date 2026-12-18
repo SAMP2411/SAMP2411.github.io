@@ -212,6 +212,9 @@ export function Stage({ children }: { children: ReactNode }) {
             <p className="mt-6 max-w-[31rem] text-xl leading-snug text-foreground sm:text-2xl lg:mt-8">
               I build the software that turns what a robot sees and is told into what it does.
             </p>
+            <p className="meta mt-4 max-w-2xl text-[11px] leading-relaxed text-foreground/75 sm:text-xs">
+              Best fit: VLA &amp; robot learning · mobile autonomy · manipulation &amp; controls · embedded robotics.
+            </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-lg">
               <a
                 href="#work"
