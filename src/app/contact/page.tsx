@@ -1,0 +1,2 @@
+import { siteConfig } from "../../../content/site-config";
+export default function Contact(){return <main className="section"><div className="wrap"><p className="mono eyebrow">Contact</p><h1 className="hero-title">Let’s talk.</h1><a className="button" href={"mailto:"+siteConfig.email}>{siteConfig.email}</a><a className="button" href={siteConfig.github}>GitHub</a><a className="button" href={siteConfig.linkedin}>LinkedIn</a></div></main>}
