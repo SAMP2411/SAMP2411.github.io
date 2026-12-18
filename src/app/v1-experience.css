@@ -1,0 +1,457 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --color-signal: var(--signal);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Phase / Embodied Intelligence: deep ink, warm ivory type, spectral cyan, molten amber for work in progress. */
+:root {
+  color-scheme: dark;
+  --radius: 0.25rem;
+  --background: oklch(0.125 0.012 262);
+  --foreground: oklch(0.945 0.018 90);
+  --card: oklch(0.17 0.014 262);
+  --card-foreground: oklch(0.945 0.018 90);
+  --popover: oklch(0.17 0.014 262);
+  --popover-foreground: oklch(0.945 0.018 90);
+  --primary: #ceff38;
+  --primary-foreground: oklch(0.125 0.012 262);
+  --secondary: oklch(0.2 0.014 262);
+  --secondary-foreground: oklch(0.945 0.018 90);
+  --muted: oklch(0.2 0.014 262);
+  --muted-foreground: oklch(0.75 0.018 255);
+  --accent: oklch(0.2 0.014 262);
+  --accent-foreground: oklch(0.945 0.018 90);
+  --signal: oklch(0.8 0.145 68);
+  --paper: oklch(0.93 0.014 90);
+  --paper-ink: oklch(0.22 0.012 262);
+  --destructive: oklch(0.68 0.19 29);
+  --destructive-foreground: oklch(0.125 0.012 262);
+  --border: oklch(0.945 0.018 90 / 13%);
+  --input: oklch(0.945 0.018 90 / 20%);
+  --ring: #ceff38;
+  --chart-1: var(--primary);
+  --chart-2: var(--signal);
+  --chart-3: oklch(0.75 0.018 255);
+  --chart-4: oklch(0.55 0.016 255);
+  --chart-5: oklch(0.4 0.014 255);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  /* A hairline that reads as light caught on a metal edge. */
+  --edge: linear-gradient(90deg, transparent, color-mix(in oklab, var(--foreground) 55%, transparent) 22%, var(--primary) 50%, color-mix(in oklab, var(--foreground) 30%, transparent) 78%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
+    background-color: var(--color-background);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "kern";
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Editorial display serif. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+/* Annotations only. */
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Text link with a rule that lights up on hover. */
+@utility ulink {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+  text-decoration-color: color-mix(in oklab, currentColor 32%, transparent);
+  transition: text-decoration-color 0.25s, color 0.25s;
+  &:hover {
+    text-decoration-color: var(--primary);
+    color: var(--primary);
+  }
+}
+
+/* Light caught on an edge: used once per section boundary. */
+@utility edge-line {
+  height: 1px;
+  background: var(--edge);
+}
+
+/* Soft ink pool behind text that sits on the 3D scene. */
+@utility ink-pool {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -3.5rem -4rem;
+    z-index: -1;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--background) 82%, transparent);
+    filter: blur(44px);
+    pointer-events: none;
+  }
+}
+
+/* Smoked-glass chip for labels that sit on images and on the scene. */
+@utility smoked {
+  background: color-mix(in oklab, var(--background) 62%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+}
+
+/* Content rises into place as it enters the viewport, where the browser supports it. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="on"]) *,
+  :root:not([data-motion="on"]) *::before,
+  :root:not([data-motion="on"]) *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A narrow band of light that crosses the scene between two chapters. */
+@utility light-sweep {
+  background: linear-gradient(
+    90deg,
+    transparent 36%,
+    color-mix(in oklab, var(--signal) 22%, transparent) 46%,
+    color-mix(in oklab, var(--foreground) 70%, transparent) 50%,
+    color-mix(in oklab, var(--signal) 22%, transparent) 54%,
+    transparent 64%
+  );
+  will-change: transform, opacity;
+}
+
+.display {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-weight: 950;
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+#top .ink-pool { max-width: 100%; }
+#hero-title { white-space: nowrap; font-size: min(16.5vw, 8rem); line-height: .87; }
+.display em { color: var(--primary); }
+#top a:first-child { background: var(--primary); }
+.motion-bar button { white-space: nowrap; padding-inline: .65rem; }
+.motion-bar [aria-pressed=true] { color: var(--primary); }
+#contact {
+  border-radius: clamp(2rem,5vw,6rem);
+  background: #ceff38;
+  --background: #ceff38;
+  --foreground: #101308;
+  --muted-foreground: #354019;
+  --primary: #233200;
+  --color-foreground: #101308;
+  --color-muted-foreground: #354019;
+  --color-primary: #233200;
+  --color-background: #ceff38;
+  --border: #10130844;
+  color: #101308;
+  overflow: hidden;
+}
+.project-card {
+  position:relative;
+  counter-increment:plate;
+  padding:clamp(1rem,2vw,2rem);
+  background:linear-gradient(145deg,#22262a,#101215);
+  border:1px solid #ffffff25;
+  border-radius:2rem;
+  transform-style:preserve-3d;
+  transition:transform .32s ease-out,border-color .3s;
+}
+.project-card figure > div { border-radius:1.2rem; }
+.project-card figure::before {
+  content:counter(plate,decimal-leading-zero);
+  position:absolute;
+  right:1.5rem;
+  top:1.5rem;
+  z-index:1;
+  background:var(--primary);
+  color:#111;
+  padding:.2em .5em;
+  font:bold italic 1.5rem Arial;
+  border-radius:2rem;
+}
+.project-card img { filter:none; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+.project-card:is(:hover,:focus-within) { border-color:var(--primary); }
+.project-card h3 { font-size:clamp(1.6rem,3vw,3rem); }
+.project-card a:first-child { color:var(--primary); }
+#work-title,#index-title { font-size:clamp(2.4rem,7vw,7.5rem); }
+#index li:hover { background:#ceff380c; }
+@media(min-width: 1024px) {
+  #hero-title { font-size:min(10vw,9rem); }
+  .motion-bar ol { flex: 1 0 100%; }
+}
+@keyframes arrive { from { opacity:0; transform:translateY(60%) skewY(6deg); } }
+@keyframes unfold {
+  from { opacity:.15; transform:perspective(1100px) translateY(8vh) rotateX(-19deg) scale(.88); }
+  to { opacity:1; transform:none; }
+}
+@keyframes aperture { from { clip-path:inset(0 10% round 6vw); } to { clip-path:inset(0 round 0); } }
+@keyframes drift { to { transform:translateY(-13vh) scale(.86); opacity:0; } }
+html[data-motion=on] {
+  #hero-title em { animation:arrive .85s cubic-bezier(.2,.85,.25,1) both; }
+  .project-card:hover {
+    transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    background:radial-gradient(circle at var(--spot,center),#34402b,transparent 58%),#16181c;
+  }
+  .project-card:hover img { transform:scale(1.08); }
+  .project-card:hover h3 { transform:translateZ(24px); }
+  #index li { transition:padding .3s; }
+  #index li:hover { padding-inline:.75rem; }
+  @supports (animation-timeline:view()) {
+    #experience .rise {
+      animation:unfold linear backwards;
+      animation-timeline:view();
+      animation-range:entry 0% entry 55%;
+    }
+    #contact {
+      animation:aperture linear backwards;
+      animation-timeline:view();
+      animation-range:entry 0% entry 75%;
+    }
+    #top .ink-pool {
+      animation:drift linear forwards;
+      animation-timeline:view();
+      animation-range:exit 0% exit 100%;
+    }
+  }
+}
+html[data-motion=off] * { animation:none !important; transition:none !important; }
+
+
+/* A single uninterrupted camera track. Keep copy clear of the face and hands. */
+.about-band { min-height: 175svh; padding-top: 15svh; }
+#direction { min-height: 325svh; padding-top: 16svh; }
+#about, .direction-copy {
+  position: sticky;
+  top: 20svh;
+  width: min(45vw, 39rem);
+  text-shadow: 0 2px 14px #050609, 0 1px 3px #050609;
+}
+#about > .edge-line { display:none; }
+#about > div:last-child { padding-block: 0; }
+#about .grid.lg\:grid-cols-12 { display:block; }
+#about dl { margin-top: 1.4rem; }
+#about .rise { animation:none; }
+#about p.display { font: 500 clamp(1.15rem, 1.65vw, 1.7rem)/1.32 var(--font-sans); letter-spacing:-.025em; text-transform:none; }
+#about-title, #direction-title { font-size:clamp(2rem,4.7vw,5rem); }
+@media (max-width: 1023px) {
+  #about, .direction-copy { top: 51svh; width:100%; }
+  #about .mt-6 { margin-top:.75rem; }
+  #about dl { margin-top:.8rem; }
+  #about dl > div { padding-block:.35rem; }
+  #about dd { font-size:.875rem; }
+  #about p.display, .direction-copy p:not(.meta) { font-size:1rem; line-height:1.35; }
+  .robot-stage .motion-bar + p { display:none; }
+  .robot-stage .motion-bar { justify-content:space-between; }
+  .robot-stage .motion-bar ol { display:none; }
+  #about, .direction-copy { background:radial-gradient(ellipse at 38% 55%, #06080bbf,transparent 74%); }
+}
+@media (max-height:700px) {
+  #about, .direction-copy { top: 25svh; }
+}
+
+.scene-tail { height: 85svh; }
+[data-scene-mode] + div {
+  margin-top:-85svh;
+  background:linear-gradient(to bottom,transparent,var(--background) 85svh);
+}
+#work { padding-top:22svh; }
+#work > div { max-width:1280px; }
+#work-title { font-size:clamp(2.5rem,6.6vw,6.75rem); text-shadow:0 3px 25px #000; }
+.project-stack {
+  counter-reset:plate;
+  margin-top:clamp(2rem,6svh,5rem);
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
+  isolation:isolate;
+}
+.project-slot { transform-origin:50% 0; }
+.project-card {
+  box-shadow:0 -12px 42px #0006;
+  overflow:clip;
+}
+.project-card figure { position:relative; }
+.project-card figure::before { right:.65rem; top:.65rem; font-size:1.15rem; }
+.project-card h3 { margin-block:.45em; }
+.project-copy > p:first-child { margin-top:0; }
+.project-copy > p:last-child a { padding-block:.45rem; }
+@media(min-width:850px) {
+  .project-card {
+    display:grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items:center;
+    gap:clamp(1.5rem,3vw,4rem);
+    min-height: min(62svh, 42rem);
+  }
+  .project-card figure > div { aspect-ratio: 1.33; }
+  .project-card figure > div > *:first-child { width:100%; height:100%; }
+  .project-card figure > div > img { object-fit:cover; }
+  .project-copy { padding:1rem 1rem 1rem 0; }
+}
+@media(max-width:849px) {
+  .project-card { border-radius:1.5rem; }
+  .project-card figure { margin-bottom:.8rem; }
+  .project-card figure > div > *:first-child { aspect-ratio:2.2; }
+  .project-card figure span { font-size:9px; }
+  .project-copy p { font-size:.94rem; line-height:1.4; }
+}
+html[data-motion=on] {
+  .project-stack { gap:28svh; }
+  .project-stack::after { content:""; height:1px; }
+  .project-slot {
+    position:sticky;
+    top:calc(min(12svh, 100svh - var(--tallest, 65svh) - 5rem) + var(--order) * 1rem);
+    scale:calc(1 - var(--cover,0) * .055);
+    filter:brightness(calc(1 - var(--cover,0) * .32));
+  }
+  .project-slot:focus-within { z-index:5; filter:none; scale:1; }
+  @supports (animation-timeline:view()) {
+    .project-card {
+      animation:unfold linear backwards;
+      animation-timeline:view();
+      animation-range:entry 0% entry 65%;
+    }
+  }
+}
+
+/* Recovery overrides: keep both generations of sections readable and touch friendly. */
+.eyebrow,.accent{color:var(--primary)}
+.nav-links>a{padding-inline:.4rem}
+.robot-stage #top a[href="#work"]{color:#07080a!important}

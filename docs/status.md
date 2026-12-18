@@ -56,6 +56,13 @@
 - CI now installs the lockfile's pnpm 11.25.0 version.
 - The site is not release-ready; details and blockers are in `docs/red-team-report.md` and `docs/open-todos.md`.
 
+## v2 recovery — 2026-12-18
+- Recovered the detailed v1 humanoid and scroll-linked See / Interpret / Act scene into v2; it loads on first scroll after the static hero has painted.
+- Restored the v1 13-project catalog, project imagery, expanded About / Experience / Contact content and four-card sticky project stack.
+- Motion control and Quick View continue to honor reduced-motion settings and unmount the WebGL canvas when disabled.
+- Lint, typecheck and production build pass; all 14 desktop/mobile Playwright checks pass after restarting the dev server to clear stale chunks.
+- Performance docs now identify the last Lighthouse run as pre-change (Performance 79, LCP 4.0 s); re-audit current code before claiming the performance gate passes.
+
 ## Phase 4 follow-up — project stack and browser error — 2026-12-18
 - Added scroll-stacked project cards for desktop and mobile, plus a stack regression check.
 - Added the missing site icon that caused a desktop 404 console error.

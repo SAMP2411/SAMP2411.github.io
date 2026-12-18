@@ -5,5 +5,6 @@
 - [ ] Confirm whether the supplied profile.jpg is the preferred current portrait.
 - [ ] Confirm target domain and analytics preference.
 - [ ] Verify project-specific source links and original evidence assets before publishing.
-- [ ] Reduce mobile LCP below 2.5 seconds and profile 60 fps on a mid-range laptop. Latest audit was 2.9 seconds; repeat Lighthouse run returned NO_FCP.
-- [ ] Complete the full procedural scene and project-card scroll choreography listed in AGENTS.md.
+- [ ] Re-run Lighthouse against the recovered scroll-triggered scene version; the last saved run predates that change and measured LCP at 4.0 seconds.
+- [ ] Reduce mobile LCP below 2.5 seconds and profile 60 fps on a mid-range laptop.
+- [ ] Visually review desktop and mobile scroll choreography; AMR mapping, manipulator IK animation, OTA transition, preloader and custom cursor remain incomplete.

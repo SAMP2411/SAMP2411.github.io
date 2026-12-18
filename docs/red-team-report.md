@@ -5,11 +5,11 @@
 
 ## Findings
 
-### Major — Experience does not meet the intended visual bar
-The pages use oversized type, dark surfaces and a procedural robot, but the result still reads as a simple portfolio template. There is no cinematic scene continuity, robot motion choreography, preloader, magnetic cursor or layered project-card scroll sequence. **Fix:** complete the scene and transition choreography specified in `AGENTS.md`, then get a visual review against the art direction without copying the reference site.
+### Improved — Experience restored from v1; remaining choreography needs review
+The detailed v1 humanoid, its See / Interpret / Act motion, the 13-project catalog, and the four-card sticky stack are now present in v2. The previous primitive replacement has been removed. The shared scene transition and project stack need a fresh visual review against the art direction; preloader, magnetic cursor, and the additional AMR / manipulator choreography remain incomplete. **Next:** review the current browser preview at desktop and mobile sizes, then decide whether those remaining flourishes improve the experience.
 
 ### Major — Performance acceptance is not fully met
-The latest recorded mobile Lighthouse LCP is 2.9 s, over the 2.5 s limit; physical-device 60 fps is unmeasured. **Fix:** profile the repeat audit and a mid-range device, optimize the actual LCP cause, and attach frame-rate evidence.
+The last saved mobile Lighthouse result, from before the latest scroll-triggered scene loading, is Performance 79 and LCP 4.0 s; physical-device 60 fps is unmeasured. A new audit is needed for the current code. **Next:** run Lighthouse against this version, address its measured LCP cause, and profile frame rate on a mid-range device.
 
 ### Major — CV download unavailable
 A prominent PDF download cannot be provided until Sam supplies a real PDF or URL. The current UI labels the link as pending. **Fix:** add the verified CV PDF and replace the pending state.
@@ -21,4 +21,4 @@ Assets came from the prior portfolio repository. **Fix:** confirm preferred port
 Project metrics displayed on the site match `docs/client-facts.md`. No testimonial, employer or unsupported performance claim was added. The role and result copy for projects without detailed facts should be reviewed by Sam before publication.
 
 ## Status
-Not release-ready. The recruiter identity and contact path pass, but the three major findings above remain open; the quality-gate requirement of zero major findings is not met.
+Not release-ready. The recruiter identity and contact path pass. The visual review, current performance measurement, and CV PDF remain open; the quality-gate requirement of zero major findings is not met.
