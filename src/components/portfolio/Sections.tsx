@@ -1,0 +1,184 @@
+import type { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { EMAIL, EXPERIENCE, GITHUB_URL, RESUME_URL, SITE } from "@/lib/portfolio-data";
+
+export function SectionHead(props: { n: string; label: string; id: string; title: string; children?: ReactNode }) {
+  return (
+    <header className="rise flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
+      <div>
+        <p className="meta text-primary">
+          {props.n} — {props.label}
+        </p>
+        <h2 id={props.id} className="display mt-3 text-[clamp(2.75rem,5.6vw,5rem)] leading-[0.95]">
+          {props.title}
+        </h2>
+      </div>
+      {props.children && <p className="max-w-sm text-base leading-relaxed text-muted-foreground lg:pb-2">{props.children}</p>}
+    </header>
+  );
+}
+
+/** Summary row of an optional expander: the essential line stays readable, "Details" opens the rest. */
+export const SUMMARY =
+  "flex cursor-pointer list-none items-baseline justify-between gap-x-4 rounded-sm text-[15px] [&::-webkit-details-marker]:hidden";
+
+export function More({ label }: { label: string }) {
+  return (
+    <span className="shrink-0 whitespace-nowrap text-muted-foreground underline decoration-border underline-offset-4 transition-colors group-open:text-foreground">
+      <span className="group-open:hidden">Details +</span>
+      <span className="hidden group-open:inline">Close −</span>
+      <span className="sr-only"> for {label}</span>
+    </span>
+  );
+}
+
+const FACTS = [
+  ["Now", "Working student, VLA robotics · B.\u00a0Braun"],
+  ["Study", "M.Sc. Automation & Robotics · TU\u00a0Dortmund"],
+  ["Based", "Dortmund, Germany"],
+] as const;
+
+export function About() {
+  return (
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-12">
+      <div aria-hidden className="edge-line" />
+      <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-10 sm:py-14 lg:py-20">
+        <SectionHead n="02" label="About" id="about-title" title="Who is Sam?" />
+        <div className="mt-6 grid gap-x-12 gap-y-6 sm:mt-8 lg:grid-cols-12">
+          <p className="rise display text-[1.6rem] leading-[1.15] sm:text-[2.25rem] lg:col-span-7">
+            I’m Samarth Patel, an M.Sc. Automation &amp; Robotics student at TU Dortmund. I build robotics software
+            across <em>navigation, manipulation, perception</em> and embedded Linux.
+          </p>
+          <dl className="rise lg:col-span-5">
+            {FACTS.map(([term, value]) => (
+              <div key={term} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 border-t border-border py-3 last:border-b">
+                <dt className="meta pt-1 text-muted-foreground">{term}</dt>
+                <dd className="text-base leading-snug sm:text-[17px]">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Experience() {
+  const current = EXPERIENCE.filter((role) => role.current);
+  const earlier = EXPERIENCE.filter((role) => !role.current);
+
+  return (
+    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-12">
+      <div aria-hidden className="edge-line" />
+      <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-10 sm:py-14 lg:py-20">
+        <SectionHead n="06" label="Experience" id="experience-title" title="Where have I worked?" />
+
+        <ul className="mt-7 grid gap-x-12 gap-y-6 sm:mt-10 lg:grid-cols-2">
+          {current.map((role) => (
+            <li key={role.title} className="rise border-t border-foreground/40 pt-4 sm:pt-5">
+              <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px]">
+                <span className="inline-flex items-center gap-2 font-medium text-primary">
+                  <span aria-hidden className="size-1.5 rounded-full bg-primary" /> Current
+                </span>
+                <span className="text-muted-foreground">{role.period}</span>
+              </p>
+              <h3 className="display mt-2 text-balance text-[clamp(1.55rem,2.8vw,2.6rem)] leading-[1.02] sm:mt-3">{role.title}</h3>
+              <p className="mt-2 text-base sm:text-[17px]">{role.org}</p>
+              <p className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground max-sm:hidden">{role.text}</p>
+              {/* On a phone the description is optional depth; title, organisation and dates stay visible. */}
+              <details className="group mt-1 sm:hidden">
+                <summary className={`${SUMMARY} justify-start`}>
+                  <More label={role.title} />
+                </summary>
+                <p className="pt-1.5 text-[15px] leading-relaxed text-muted-foreground">{role.text}</p>
+              </details>
+            </li>
+          ))}
+        </ul>
+
+        <div className="rise mt-7 grid gap-x-10 gap-y-1 border-t border-border pt-4 sm:mt-10 sm:pt-5 lg:grid-cols-[11rem_minmax(0,1fr)]">
+          <h3 className="meta pt-1.5 text-muted-foreground">Education</h3>
+          <div>
+            <p className="display text-[1.4rem] leading-tight sm:text-3xl">M.Sc. Automation &amp; Robotics · TU Dortmund</p>
+            <p className="mt-1 text-base text-muted-foreground sm:mt-2">
+              English C1 · German A2 · Hindi · Gujarati ·{" "}
+              <a href={`${SITE}/about.html`} target="_blank" rel="noreferrer" className="ulink text-foreground">
+                education and background
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <h3 className="meta mt-7 text-muted-foreground sm:mt-10">Before that</h3>
+        <ol className="mt-3 border-t border-border">
+          {earlier.map((role) => (
+            <li key={role.title} className="border-b border-border py-3 sm:py-4">
+              <h4 className="text-[17px] font-medium leading-snug sm:text-lg">{role.title}</h4>
+              {role.note && <p className="mt-0.5 text-[15px] text-signal">{role.note}</p>}
+              <details className="group mt-0.5">
+                <summary className={SUMMARY}>
+                  <span className="min-w-0 text-foreground/80">
+                    {role.org} <span className="text-muted-foreground">· {role.period}</span>
+                  </span>
+                  <More label={role.title} />
+                </summary>
+                <div className="max-w-3xl pb-1 pt-2">
+                  <p className="text-[15px] leading-relaxed text-muted-foreground">{role.text}</p>
+                  {role.link && (
+                    <a href={role.link.href} target="_blank" rel="noreferrer" className="ulink mt-1.5 inline-flex items-center gap-1 text-[15px] font-medium">
+                      {role.link.label}
+                      <span className="sr-only">: {role.title}</span>
+                      <ArrowUpRight className="size-4" aria-hidden />
+                    </a>
+                  )}
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+
+        <a href={`${SITE}/experience.html`} target="_blank" rel="noreferrer" className="ulink mt-5 inline-flex items-center gap-1 font-medium">
+          Full experience <ArrowUpRight className="size-4" aria-hidden />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function Contact() {
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-12">
+      <div aria-hidden className="edge-line" />
+      <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-10 sm:px-10 sm:pb-14 sm:pt-14 lg:pb-20 lg:pt-24">
+        <p className="meta text-primary">07 — Contact</p>
+        <h2 id="contact-title" className="display mt-3 max-w-5xl text-[clamp(2.75rem,6.6vw,6.25rem)] leading-[0.92]">
+          Let’s build robots that <em>see, understand and act.</em>
+        </h2>
+        <div className="mt-6 border-t border-border pt-5 sm:mt-9 sm:pt-7">
+          <a href={`mailto:${EMAIL}`} className="ulink display block break-all text-[clamp(1.6rem,4vw,3rem)] leading-tight">
+            {EMAIL}
+          </a>
+          <p className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-xl sm:mt-6">
+            <a href={RESUME_URL} target="_blank" rel="noreferrer" className="ulink inline-flex items-center gap-1 font-medium">
+              View résumé <ArrowUpRight className="size-5" aria-hidden />
+            </a>
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="ulink inline-flex items-center gap-1 font-medium">
+              GitHub <ArrowUpRight className="size-5" aria-hidden />
+            </a>
+          </p>
+        </div>
+      </div>
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm text-muted-foreground sm:px-10">
+          <p>Redesign concept — an exploration prototype, not the live site.</p>
+          <p>
+            Facts and project media from{" "}
+            <a href={SITE} target="_blank" rel="noreferrer" className="ulink text-foreground">
+              samp2411.github.io
+            </a>
+          </p>
+        </div>
+      </footer>
+    </section>
+  );
+}
