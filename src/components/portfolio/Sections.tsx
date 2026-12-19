@@ -95,7 +95,24 @@ export function Experience() {
 
         <ul className="mt-7 grid gap-x-12 gap-y-6 sm:mt-10 lg:grid-cols-2">
           {current.map((role) => (
-            <li key={role.title} className="rise border-t border-foreground/40 pt-4 sm:pt-5">
+            <li
+              key={role.title}
+              className="rise experience-card"
+              onPointerMove={({ currentTarget: card, clientX, clientY, pointerType }) => {
+                if (pointerType !== "mouse" || document.documentElement.dataset["motion"] !== "on") return;
+                const rect = card.getBoundingClientRect();
+                const x = (clientX - rect.left) / rect.width;
+                const y = (clientY - rect.top) / rect.height;
+                card.style.setProperty("--experience-rx", (0.5 - y) * 1.8 + "deg");
+                card.style.setProperty("--experience-ry", (x - 0.5) * 2.4 + "deg");
+                card.style.setProperty("--experience-spot", x * 100 + "% " + y * 100 + "%");
+              }}
+              onPointerLeave={({ currentTarget: card }) => {
+                card.style.removeProperty("--experience-rx");
+                card.style.removeProperty("--experience-ry");
+                card.style.removeProperty("--experience-spot");
+              }}
+            >
               <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px]">
                 <span className="inline-flex items-center gap-2 font-medium text-primary">
                   <span aria-hidden className="size-1.5 rounded-full bg-primary" /> Current
@@ -104,7 +121,7 @@ export function Experience() {
               </p>
               <h3 className="display mt-2 text-balance text-[clamp(1.55rem,2.8vw,2.6rem)] leading-[1.02] sm:mt-3">{role.title}</h3>
               <p className="mt-2 text-base sm:text-[17px]">{role.org}</p>
-              <p className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground max-sm:hidden">{role.text}</p>
+              <p className="experience-description mt-2 max-w-xl text-base leading-relaxed text-muted-foreground max-sm:hidden">{role.text}</p>
               {/* On a phone the description is optional depth; title, organisation and dates stay visible. */}
               <details className="group mt-1 sm:hidden">
                 <summary className={`${SUMMARY} justify-start`}>
@@ -132,7 +149,7 @@ export function Experience() {
         <h3 className="meta mt-7 text-muted-foreground sm:mt-10">Before that</h3>
         <ol className="mt-3 border-t border-border">
           {earlier.map((role) => (
-            <li key={role.title} className="border-b border-border py-3 sm:py-4">
+            <li key={role.title} className="experience-history-item border-b border-border py-3 sm:py-4">
               <h4 className="text-[17px] font-medium leading-snug sm:text-lg">{role.title}</h4>
               {role.note && <p className="mt-0.5 text-[15px] text-signal">{role.note}</p>}
               <details className="group mt-0.5">

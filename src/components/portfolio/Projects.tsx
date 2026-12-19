@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
   FEATURES,
@@ -33,98 +32,57 @@ function SourceLink({ project }: { project: Project }) {
   );
 }
 
-/** What it is, my part, type and status are all readable without opening anything. */
-function ProjectStack() {
-  const stack = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const root = stack.current;
-    if (!root) return;
-    const cards = Array.from(root.querySelectorAll<HTMLElement>(".project-slot"));
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const bounds = root.getBoundingClientRect();
-      if (bounds.top > innerHeight || bounds.bottom < 0) return;
-      const boxes = cards.map(card => card.getBoundingClientRect());
-      const clamp = (v: number) => Math.min(1, Math.max(0, v));
-      cards.forEach((card, i) => {
-        const current = boxes[i];
-        const next = boxes[i+1];
-        const cover = current && next ? clamp(1 - (next.top - current.top) / card.offsetHeight) : 0;
-        card.style.setProperty("--cover", cover.toFixed(4));
-      });
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const resize = new ResizeObserver(() => {
-      // A tall card must scroll far enough to expose its links before it pins.
-      const height = Math.max(...cards.map(card => card.offsetHeight));
-      root.style.setProperty("--tallest", height + "px");
-      schedule();
-    });
-    cards.forEach(card => resize.observe(card));
-    window.addEventListener("scroll", schedule, { passive: true });
-    return () => {
-      resize.disconnect();
-      window.removeEventListener("scroll", schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
+/** Helmet-inspired gallery: each card stays still and lets its image do the reveal. */
+function ProjectGallery() {
   return (
-    <div ref={stack} className="project-stack">
+    <div className="project-gallery">
       {FEATURES.map((plate, i) => (
-        <div key={plate.slug} className="project-slot" style={{ "--order": i } as React.CSSProperties}>
-          <Feature plate={plate} />
-        </div>
+        <Feature key={plate.slug} plate={plate} index={i} />
       ))}
     </div>
   );
 }
 
-function Feature({ plate }: { plate: Plate }) {
+function Feature({ plate, index }: { plate: Plate; index: number }) {
   const project = projectBySlug(plate.slug);
   const destination = project.source ?? project.url;
   const external = Boolean(project.source);
   return (
-    <article className="project-card"
+    <article
+      className="project-tile"
+      style={{ "--tile-index": index } as React.CSSProperties}
       onPointerMove={({currentTarget: card, clientX, clientY, pointerType}) => {
         if (pointerType !== "mouse" || document.documentElement.dataset["motion"] !== "on") return;
         const rect = card.getBoundingClientRect();
         const x = (clientX - rect.left) / rect.width;
         const y = (clientY - rect.top) / rect.height;
-        card.style.setProperty("--rx", (0.5-y)*3+"deg");
-        card.style.setProperty("--ry", (x-0.5)*4+"deg");
+        card.style.setProperty("--rx", (0.5-y)*2.5+"deg");
+        card.style.setProperty("--ry", (x-0.5)*3.5+"deg");
         card.style.setProperty("--spot", x*100+"% "+y*100+"%");
       }}
-      onPointerLeave={({currentTarget}) => currentTarget.removeAttribute("style")}
+      onPointerLeave={({currentTarget}) => {
+        currentTarget.style.removeProperty("--rx");
+        currentTarget.style.removeProperty("--ry");
+        currentTarget.style.removeProperty("--spot");
+      }}
     >
       <a
         href={destination}
         target={external ? "_blank" : undefined}
         rel={external ? "noreferrer" : undefined}
-        className="project-card-link"
+        className="project-tile-link"
         aria-label={`${project.title}: ${project.scope} Open ${external ? "project source" : "case study"}.`}
       >
-        <div className="project-card-inner">
-          <div className="project-card-face project-card-front">
-            <img src={plate.src} alt={plate.alt} width={plate.width} height={plate.height} loading="lazy" />
-            <span className="project-card-kind meta">{plate.kind}</span>
-            <div className="project-card-title">
-              <p className="meta">{project.category} <span aria-hidden="true">·</span> {project.timeline}</p>
-              <h3 className="display">{project.title}</h3>
-              <span className="project-card-hint">Hover to explore <span aria-hidden="true">↗</span></span>
-            </div>
-            <p className="project-card-mobile-summary">{project.scope} <span>Tap to open project ↗</span></p>
-          </div>
-          <div className="project-card-face project-card-back" aria-hidden="true">
-            <div className="project-card-back-top"><Status project={project} /><span className="meta">{project.statusNote}</span></div>
-            <div>
-              <p className="meta">The work</p>
-              <h3 className="display">{project.title}</h3>
-              <p className="project-card-scope">{project.scope}</p>
-              <p className="project-card-role"><strong>My contribution</strong><br />{project.role}</p>
-              <ul className="project-card-tags">{project.stack.slice(0, 5).map((tag) => <li key={tag}>{tag}</li>)}</ul>
-            </div>
-            <span className="project-card-open">{external ? "Open project source" : "Read case study"} <ArrowUpRight aria-hidden /></span>
+        <div className="project-tile-art">
+          <img className="project-tile-image" src={plate.src} alt={plate.alt} width={plate.width} height={plate.height} loading="lazy" />
+          <img className="project-tile-detail" src={plate.src} alt="" aria-hidden="true" width={plate.width} height={plate.height} loading="lazy" />
+          <span className="project-tile-kind meta">{plate.kind}</span>
+          <span className="project-tile-index meta">{String(index + 1).padStart(2, "0")}</span>
+          <div className="project-tile-caption">
+            <p className="meta">{project.category} <span aria-hidden="true">·</span> {project.timeline}</p>
+            <h3 className="display">{project.title}</h3>
+            <p className="project-tile-summary">{project.scope}</p>
+            <span className="project-tile-open">Explore project <ArrowUpRight aria-hidden /></span>
           </div>
         </div>
       </a>
@@ -178,7 +136,7 @@ export function Projects(props: { filter: FilterId; onFilter: (id: FilterId) => 
       <section id="work" aria-labelledby="work-title" className="scroll-mt-12">
         <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-10 sm:py-14 lg:py-20">
           <SectionHead n="04" label="Selected work" id="work-title" title="What have I built?" />
-          <ProjectStack />
+          <ProjectGallery />
         </div>
       </section>
 
