@@ -185,14 +185,6 @@ export function Stage({ children }: { children: ReactNode }) {
               </button>
             )}
           </div>
-          <p className="mt-2.5 rounded-lg bg-background/65 px-2.5 py-2 text-xs leading-snug text-foreground/75 backdrop-blur-sm lg:mt-3 lg:px-3 lg:py-2.5 lg:text-[13px]">
-            <span className="text-foreground">Unitree G1 — conceptual 3D visualization.</span>{" "}
-            <span className="sm:hidden">Not footage, an exact product model or employer hardware.</span>
-            <span className="max-sm:hidden">
-              Drawn in code for this page from the robot’s general form. Not footage, not an exact product model, not
-              employer hardware or recorded work, and not affiliated with Unitree.
-            </span>
-          </p>
         </div>
       </div>
 
@@ -249,9 +241,6 @@ export function Stage({ children }: { children: ReactNode }) {
             <p className="mt-3 text-[17px] leading-relaxed text-foreground sm:mt-4 sm:text-xl">
               My current direction is humanoid vision-language-action: one system that connects what a robot sees, the
               instruction it is given and the motion of its hands.
-            </p>
-            <p className="mt-3 text-[15px] leading-relaxed text-foreground/75">
-              Conceptual visualization — nothing from my current role is public.
             </p>
           </div>
         </section>
