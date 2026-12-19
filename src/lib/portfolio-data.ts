@@ -256,13 +256,6 @@ export const EXPERIENCE: Role[] = [
     text: "Contributing to VLA robotics within an industrial AI and systems-integration team.",
   },
   {
-    period: "Apr 2026 – present",
-    current: true,
-    title: "Software Engineer (Student)",
-    org: "GETracing Dortmund e.V.",
-    text: "Localization robustness, sensor uncertainty and map consistency. Reproducible ROS debugging through TF analysis, recorded data and systematic fault isolation.",
-  },
-  {
     period: "Oct 2025 – Mar 2026",
     title: "Embedded platform & deployment",
     org: "Research project · ie³, TU Dortmund",

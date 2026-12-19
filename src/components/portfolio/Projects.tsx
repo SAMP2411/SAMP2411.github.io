@@ -11,7 +11,7 @@ import {
 } from "@/lib/portfolio-data";
 import { SectionHead } from "./Sections";
 
-/** Image-led gallery with a persistent image and a calm, readable hover reveal. */
+/** Image-led project gallery; each card wipes to its architecture artwork on hover. */
 function ProjectGallery({ projects }: { projects: Project[] }) {
   return (
     <div className="project-gallery">
@@ -46,15 +46,18 @@ function Feature({ plate, project, index }: { plate: Plate; project: Project; in
       <a
         href={project.url}
         className="project-tile-link"
-        aria-label={`${project.title}: ${project.scope} Open case study.`}
       >
         <div className="project-tile-art">
-          <img className="project-tile-image" src={plate.src} alt={plate.alt} width={plate.width} height={plate.height} loading="lazy" decoding="async" />
+          <img className="project-tile-reveal-image" src={`/assets/flowcharts/${project.slug}.svg`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <img className="project-tile-image" src={plate.src} alt="" aria-hidden="true" width={plate.width} height={plate.height} loading="lazy" decoding="async" />
           <span className="project-tile-index meta">{String(index + 1).padStart(2, "0")}</span>
           <div className="project-tile-caption">
             <p className="meta">{project.category} <span aria-hidden="true">·</span> {project.timeline}</p>
             <h3 className="display">{project.title}</h3>
             <p className="project-tile-summary">{project.scope}</p>
+            <ul className="project-tile-stack" aria-label="Key technologies">
+              {project.stack.slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}
+            </ul>
             <span className="project-tile-open">Read case study <ArrowUpRight aria-hidden /></span>
           </div>
         </div>
