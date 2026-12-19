@@ -11,7 +11,7 @@ import {
 } from "@/lib/portfolio-data";
 import { SectionHead } from "./Sections";
 
-/** Helmet-inspired gallery: each card reveals its project summary as the image moves. */
+/** Image-led gallery with a persistent image and a calm, readable hover reveal. */
 function ProjectGallery({ projects }: { projects: Project[] }) {
   return (
     <div className="project-gallery">
@@ -49,9 +49,7 @@ function Feature({ plate, project, index }: { plate: Plate; project: Project; in
         aria-label={`${project.title}: ${project.scope} Open case study.`}
       >
         <div className="project-tile-art">
-          <img className="project-tile-image" src={plate.src} alt={plate.alt} width={plate.width} height={plate.height} loading="lazy" />
-          <img className="project-tile-detail" src={plate.src} alt="" aria-hidden="true" width={plate.width} height={plate.height} loading="lazy" />
-          <span className="project-tile-kind meta">{plate.kind}</span>
+          <img className="project-tile-image" src={plate.src} alt={plate.alt} width={plate.width} height={plate.height} loading="lazy" decoding="async" />
           <span className="project-tile-index meta">{String(index + 1).padStart(2, "0")}</span>
           <div className="project-tile-caption">
             <p className="meta">{project.category} <span aria-hidden="true">·</span> {project.timeline}</p>

@@ -135,9 +135,9 @@
       if (imageURL.origin === location.origin) {
         const image = element('img', null, 'dialog-image');
         image.src = imageURL.href;
-        image.alt = `${project.title}: ${project.image_kind || 'illustrative visualization'}`;
+        image.alt = `Concept illustration for ${project.title}`;
         image.decoding = 'async';
-        content.append(image, element('p', project.image_kind || 'Illustrative visualization', 'image-provenance'));
+        content.append(image);
       }
     }
     content.append(element('h3', 'The problem'), element('p', project.objective));
