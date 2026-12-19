@@ -61,8 +61,7 @@ export function About() {
         <div className="rise mt-9 border-t border-border pt-5 sm:mt-12 sm:pt-6">
           <div className="grid gap-x-12 gap-y-3 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="meta text-primary">Recruiter fit</p>
-              <h3 id="team-fit-title" className="display mt-2 text-[clamp(2rem,4vw,3.5rem)] leading-[1.02]">
+              <h3 id="team-fit-title" className="display text-[clamp(1.3rem,2.2vw,1.8rem)] leading-tight">
                 Where I can contribute
               </h3>
             </div>
