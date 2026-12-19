@@ -139,7 +139,7 @@ export function Experience() {
             <p className="display text-[1.4rem] leading-tight sm:text-3xl">M.Sc. Automation &amp; Robotics · TU Dortmund</p>
             <p className="mt-1 text-base text-muted-foreground sm:mt-2">
               English C1 · German A2 · Hindi · Gujarati ·{" "}
-              <a href={`${SITE}/about.html`} target="_blank" rel="noreferrer" className="ulink text-foreground">
+              <a href={`${SITE}/about.html`} className="ulink text-foreground">
                 education and background
               </a>
             </p>
@@ -162,7 +162,7 @@ export function Experience() {
                 <div className="max-w-3xl pb-1 pt-2">
                   <p className="text-[15px] leading-relaxed text-muted-foreground">{role.text}</p>
                   {role.link && (
-                    <a href={role.link.href} target="_blank" rel="noreferrer" className="ulink mt-1.5 inline-flex items-center gap-1 text-[15px] font-medium">
+                    <a href={role.link.href} target={role.link.href.startsWith(SITE) ? undefined : "_blank"} rel={role.link.href.startsWith(SITE) ? undefined : "noreferrer"} className="ulink mt-1.5 inline-flex items-center gap-1 text-[15px] font-medium">
                       {role.link.label}
                       <span className="sr-only">: {role.title}</span>
                       <ArrowUpRight className="size-4" aria-hidden />
@@ -174,7 +174,7 @@ export function Experience() {
           ))}
         </ol>
 
-        <a href={`${SITE}/experience.html`} target="_blank" rel="noreferrer" className="ulink mt-5 inline-flex items-center gap-1 font-medium">
+        <a href={`${SITE}/experience.html`} className="ulink mt-5 inline-flex items-center gap-1 font-medium">
           Full experience <ArrowUpRight className="size-4" aria-hidden />
         </a>
       </div>
@@ -196,7 +196,7 @@ export function Contact() {
             {EMAIL}
           </a>
           <p className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-xl sm:mt-6">
-            <a href={RESUME_URL} target="_blank" rel="noreferrer" className="ulink inline-flex items-center gap-1 font-medium">
+            <a href={RESUME_URL} className="ulink inline-flex items-center gap-1 font-medium">
               View résumé <ArrowUpRight className="size-5" aria-hidden />
             </a>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="ulink inline-flex items-center gap-1 font-medium">
@@ -210,7 +210,7 @@ export function Contact() {
           <p>Robotics software across VLA, autonomy, manipulation and embedded systems.</p>
           <p>
             Facts and project media from{" "}
-            <a href={SITE} target="_blank" rel="noreferrer" className="ulink text-foreground">
+            <a href={SITE} className="ulink text-foreground">
               samp2411.github.io
             </a>
           </p>

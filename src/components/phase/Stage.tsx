@@ -14,6 +14,15 @@ const ANNOTATION = ["object · unresolved", "“pick up the sphere”", "grasp �
 type Mode = "poster" | "live" | "static";
 const MOTION_STORAGE_KEY = "portfolio-motion-v2";
 
+function SignatureMark() {
+  return (
+    <svg className="signature-mark" viewBox="0 0 310 76" role="img" aria-label="Samarth Patel signature mark">
+      <text x="5" y="54">Samarth Patel</text>
+      <path d="M8 67 C82 60 146 72 220 65 S277 62 301 59" />
+    </svg>
+  );
+}
+
 /** One pinned scene runs continuously beneath the three sections. */
 export function Stage({ children }: { children: ReactNode }) {
   const tailRef = useRef<HTMLDivElement>(null);
@@ -207,6 +216,7 @@ export function Stage({ children }: { children: ReactNode }) {
             <p className="meta mt-4 max-w-2xl text-[11px] leading-relaxed text-foreground/75 sm:text-xs">
               Best fit: VLA &amp; robot learning · mobile autonomy · manipulation &amp; controls · embedded robotics.
             </p>
+            <SignatureMark />
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-lg">
               <a
                 href="#work"
@@ -214,7 +224,7 @@ export function Stage({ children }: { children: ReactNode }) {
               >
                 Selected work <ArrowDown className="size-4" aria-hidden />
               </a>
-              <a href={RESUME_URL} target="_blank" rel="noreferrer" className="ulink inline-flex items-center gap-1 font-medium">
+              <a href={RESUME_URL} className="ulink inline-flex items-center gap-1 font-medium">
                 Résumé <ArrowUpRight className="size-4" aria-hidden />
               </a>
               <a href={`mailto:${EMAIL}`} className="ulink font-medium">

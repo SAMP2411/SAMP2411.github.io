@@ -1,6 +1,26 @@
 /* Small, framework-free enhancements. Project pages and navigation remain plain links. */
 (() => {
   'use strict';
+  const projectPath = location.pathname.match(/\/project\/([^/]+)\.html$/);
+  if (projectPath) {
+    document.body.dataset.project = projectPath[1];
+    const groups = {
+      'turtlebot3-navigation': 'mobile',
+      'telepresence-robot': 'mobile',
+      'unmanned-ground-vehicle': 'mobile',
+      'autonomous-industrial-inspection-robot': 'mobile',
+      'ur10-manipulator': 'manipulation',
+      'so101-robot-learning': 'manipulation',
+      'rst-hackathon': 'manipulation',
+      'competitive-robotics': 'manipulation',
+      'offline-face-recognition': 'perception',
+      'iiot-anomaly-detector': 'systems',
+      'robot-fleet-observability-platform': 'systems',
+      'industrial-robot-operations-intelligence': 'systems',
+      'distributed-state-estimation': 'systems',
+    };
+    document.body.dataset.motionProfile = groups[projectPath[1]] || 'systems';
+  }
   const navToggle = document.querySelector('.nav-toggle');
   const nav = document.getElementById('primary-nav');
   if (navToggle && nav) {

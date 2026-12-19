@@ -80,7 +80,7 @@ function Header() {
       </div>
       <div className="relative mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 px-5 py-4 sm:px-10">
         <a href="#top" className="min-w-0 truncate text-base font-medium">
-          Samarth Patel
+          <span className="nav-signature">Samarth Patel</span>
         </a>
         <nav aria-label="Sections" className="flex items-center gap-x-5 text-[15px] max-lg:hidden xl:gap-x-6">
           {SECTIONS.map((item, i) => {
@@ -99,7 +99,7 @@ function Header() {
               </a>
             );
           })}
-          <a href={RESUME_URL} target="_blank" rel="noreferrer" className="smoked inline-flex items-center gap-1 rounded-full px-4 py-1.5 font-medium transition-colors hover:border-primary hover:text-primary">
+          <a href={RESUME_URL} className="smoked inline-flex items-center gap-1 rounded-full px-4 py-1.5 font-medium transition-colors hover:border-primary hover:text-primary">
             Résumé <ArrowUpRight className="size-3.5" aria-hidden />
           </a>
         </nav>
@@ -139,7 +139,7 @@ function Header() {
               </li>
             ))}
           </ul>
-          <a href={RESUME_URL} target="_blank" rel="noreferrer" className="ulink mt-4 inline-flex items-center gap-1 font-medium">
+          <a href={RESUME_URL} className="ulink mt-4 inline-flex items-center gap-1 font-medium">
             View résumé <ArrowUpRight className="size-4" aria-hidden />
           </a>
         </nav>

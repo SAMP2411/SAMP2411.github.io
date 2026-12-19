@@ -153,6 +153,24 @@
   }
 }
 
+/* A short, cinematic wipe for same-site page changes (separate from scroll motion). */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: page-out 320ms cubic-bezier(.4, 0, .8, .2) both;
+}
+::view-transition-new(root) {
+  animation: page-in 760ms cubic-bezier(.18, .8, .2, 1) both;
+}
+@keyframes page-out {
+  to { opacity: 0; filter: blur(7px); transform: scale(.985); }
+}
+@keyframes page-in {
+  from { opacity: .7; clip-path: inset(0 0 100% 0); transform: scale(1.025); }
+  to { opacity: 1; clip-path: inset(0); transform: none; }
+}
+
 html[data-motion="on"] {
   scroll-behavior: smooth;
 }
@@ -261,6 +279,11 @@ html[data-motion="on"] {
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
+.nav-signature { color:var(--primary); font:italic 600 clamp(1.1rem,1.4vw,1.35rem)/1.1 "Segoe Script","Bradley Hand",cursive; letter-spacing:-.04em; }
+.signature-mark { display:block; width:clamp(10rem,21vw,16rem); height:auto; margin-top:.6rem; overflow:visible; }
+.signature-mark text { fill:var(--foreground); font:italic 50px "Segoe Script","Bradley Hand",cursive; letter-spacing:-2px; }
+.signature-mark path { fill:none; stroke:var(--primary); stroke-width:2; stroke-linecap:round; stroke-dasharray:320; stroke-dashoffset:320; animation:signature-draw 1.4s .35s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes signature-draw { to { stroke-dashoffset:0; } }
 #top .ink-pool { max-width: 100%; }
 #hero-title { white-space: nowrap; font-size: min(16.5vw, 8rem); line-height: .87; }
 .display em { color: var(--primary); }
@@ -386,6 +409,15 @@ html[data-motion=off] * { animation:none !important; transition:none !important;
 .project-tile-summary { max-width:46ch; max-height:0; overflow:hidden; margin:0; opacity:0; transform:translateY(.6rem); color:#e5e6e1; font-size:clamp(.82rem,1vw,.98rem); line-height:1.45; transition:max-height .5s,opacity .35s,transform .45s,margin .45s; }
 .project-tile-open { display:flex; align-items:center; gap:.5rem; max-height:0; overflow:hidden; margin-top:0; opacity:0; transform:translateY(.5rem); color:var(--primary); font-size:.78rem; font-weight:650; transition:max-height .45s,opacity .35s,transform .4s,margin .4s; }
 .project-tile-open svg { width:1rem; height:1rem; }
+.project-filter-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; margin-top:1.75rem; }
+.project-filter { display:inline-flex; align-items:center; gap:.55rem; padding:.55rem .9rem; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--foreground); white-space:nowrap; transition:color .3s,border-color .3s,background .3s,transform .3s; }
+.project-filter span { color:var(--muted-foreground); font: .7rem var(--font-mono); }
+.project-filter:hover { border-color:var(--primary); transform:translateY(-2px); }
+.project-filter.is-active { color:var(--primary-foreground); border-color:var(--primary); background:var(--primary); }
+.project-filter.is-active span { color:inherit; }
+.project-filter-count { margin-left:auto; color:var(--muted-foreground); font: .7rem var(--font-mono); }
+#work #index { margin:1.4rem 0 0; padding:0; scroll-margin-top:6rem; }
+#work #index:before,#work #index:after { content:none; }
 .project-tile:focus-within { z-index:2; }
 .project-tile:focus-within .project-tile-summary,.project-tile:hover .project-tile-summary { max-height:6rem; margin-top:.65rem; opacity:1; transform:none; }
 .project-tile:focus-within .project-tile-open,.project-tile:hover .project-tile-open { max-height:2rem; margin-top:.8rem; opacity:1; transform:none; }
@@ -413,10 +445,13 @@ html[data-motion=off] * { animation:none !important; transition:none !important;
   .project-tile-caption h3 { font-size:clamp(1rem,3.6vw,1.5rem); }
   .project-tile-summary { max-height:none; margin-top:.55rem; opacity:1; transform:none; font-size:.78rem; }
   .project-tile-open { max-height:2rem; margin-top:.55rem; opacity:1; transform:none; font-size:.7rem; }
+  .project-filter-bar { flex-wrap:nowrap; overflow-x:auto; margin-inline:-.75rem; padding:.25rem .75rem; scrollbar-width:thin; }
+  .project-filter-count { display:none; }
   #work:after,#index:after,#experience:after,#contact:after { top:2rem; right:1rem; font-size:32vw; }
 }
 @media(max-width:520px) { .project-gallery { grid-template-columns:1fr; gap:1rem; } .project-tile:nth-child(2),.project-tile:nth-child(4) { margin-top:0; } .project-tile { aspect-ratio:1.2/1; } .project-tile-caption h3 { font-size:1.5rem; } }
 @media(prefers-reduced-motion:reduce) { .project-tile,.project-tile-link,.project-tile-image,.project-tile-detail,.project-tile-summary,.project-tile-open,.experience-card { transition:none!important; animation:none!important; } }
+@media(prefers-reduced-motion:reduce) { ::view-transition-old(root),::view-transition-new(root),.signature-mark path { animation:none!important; } }
 
 /* Experience entries share the gallery's image-card movement and lime focus cues. */
 #experience ul:first-of-type { counter-reset:experience; }
