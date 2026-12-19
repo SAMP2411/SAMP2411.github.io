@@ -1,6 +1,8 @@
 /* Small, framework-free enhancements. Project pages and navigation remain plain links. */
 (() => {
   'use strict';
+  const savedMotion = sessionStorage.getItem('portfolio-motion-v2');
+  document.documentElement.dataset.motion = savedMotion === 'off' ? 'off' : 'on';
   const projectPath = location.pathname.match(/\/project\/([^/]+)\.html$/);
   if (projectPath) {
     document.body.dataset.project = projectPath[1];
