@@ -17,7 +17,9 @@ function ProjectGallery({ projects }: { projects: Project[] }) {
     <div className="project-gallery">
       {projects.map((project, i) => {
         const plate = FEATURES.find((item) => item.slug === project.slug);
-        return plate ? <Feature key={plate.slug} plate={plate} project={project} index={i} /> : null;
+        return plate ? (
+          <Feature key={plate.slug} plate={plate} project={project} index={i} />
+        ) : null;
       })}
     </div>
   );
@@ -43,22 +45,49 @@ function Feature({ plate, project, index }: { plate: Plate; project: Project; in
         currentTarget.style.removeProperty("--spot");
       }}
     >
-      <a
-        href={project.url}
-        className="project-tile-link"
-      >
-        <div className="project-tile-art">
-          <img className="project-tile-reveal-image" src={`/assets/flowcharts/${project.slug}.svg`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-          <img className="project-tile-image" src={plate.src} alt="" aria-hidden="true" width={plate.width} height={plate.height} loading="lazy" decoding="async" />
+      <a href={project.url} className="project-tile-link">
+        <div
+          className="project-tile-art"
+          style={{ "--tile-image": `url("${plate.src}")` } as React.CSSProperties}
+        >
+          <img
+            className="project-tile-reveal-image"
+            src={`/assets/flowcharts/${project.slug}.svg`}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            className="project-tile-image"
+            src={plate.src}
+            alt=""
+            aria-hidden="true"
+            width={plate.width}
+            height={plate.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="project-tile-shards" aria-hidden="true">
+            {Array.from({ length: 5 }, (_, slice) => (
+              <span key={slice} style={{ "--slice": slice } as React.CSSProperties} />
+            ))}
+          </div>
           <span className="project-tile-index meta">{String(index + 1).padStart(2, "0")}</span>
           <div className="project-tile-caption">
-            <p className="meta">{project.category} <span aria-hidden="true">·</span> {project.timeline}</p>
+            <p className="meta">
+              {project.category} <span aria-hidden="true">·</span> {project.timeline}
+            </p>
             <h3 className="display">{project.title}</h3>
             <p className="project-tile-summary">{project.scope}</p>
             <ul className="project-tile-stack" aria-label="Key technologies">
-              {project.stack.slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}
+              {project.stack.slice(0, 4).map((technology) => (
+                <li key={technology}>{technology}</li>
+              ))}
             </ul>
-            <span className="project-tile-open">Read case study <ArrowUpRight aria-hidden /></span>
+            <span className="project-tile-open">
+              Read case study <ArrowUpRight aria-hidden />
+            </span>
           </div>
         </div>
       </a>
@@ -74,7 +103,12 @@ export function Projects(props: { filter: FilterId; onFilter: (id: FilterId) => 
     <section id="work" aria-labelledby="work-title" className="scroll-mt-12">
       <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-10 sm:py-14 lg:py-20">
         <SectionHead n="04" label="Selected work" id="work-title" title="All 13 projects." />
-        <div id="index" className="project-filter-bar" role="group" aria-label="Filter projects by area">
+        <div
+          id="index"
+          className="project-filter-bar"
+          role="group"
+          aria-label="Filter projects by area"
+        >
           {FILTERS.map((item) => {
             const active = item.id === filter;
             return (
@@ -90,7 +124,9 @@ export function Projects(props: { filter: FilterId; onFilter: (id: FilterId) => 
               </button>
             );
           })}
-          <p className="project-filter-count" aria-live="polite">Showing {list.length} of {PROJECTS.length}</p>
+          <p className="project-filter-count" aria-live="polite">
+            Showing {list.length} of {PROJECTS.length}
+          </p>
         </div>
         <ProjectGallery projects={list} />
       </div>

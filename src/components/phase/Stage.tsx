@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
-import { EMAIL, RESUME_URL, SCENE_STILLS } from "@/lib/portfolio-data";
+import { RESUME_URL, SCENE_STILLS } from "@/lib/portfolio-data";
 import type { PhaseScene } from "./scene";
 
 const CHAPTERS = [
@@ -127,20 +127,11 @@ export function Stage({ children }: { children: ReactNode }) {
     <div ref={wrapRef} className="relative" data-scene-mode={mode}>
       {/* The scene stays pinned while the hero, the summary band and the direction panel scroll over it. */}
       <div className="robot-stage sticky top-0 h-svh overflow-clip bg-background">
-        <img
-          src={SCENE_STILLS.fallback.src}
-          alt=""
-          aria-hidden="true"
-          width={SCENE_STILLS.fallback.width}
-          height={SCENE_STILLS.fallback.height}
-          fetchPriority="high"
-          className={`absolute inset-0 size-full object-contain transition-opacity duration-1000 ${live ? "opacity-0" : "opacity-100"}`}
-        />
         <canvas
           ref={canvasRef}
           role="img"
           aria-label={SCENE_STILLS.alt}
-          className={`absolute inset-0 size-full transition-opacity duration-1000 ${live ? "opacity-100" : "opacity-0"}`}
+          className="absolute inset-0 size-full"
         />
 
         {/* Scroll transitions drawn over the scene and under the text: a light sweep. */}
@@ -256,7 +247,7 @@ export function Stage({ children }: { children: ReactNode }) {
               <a href={RESUME_URL} className="ulink inline-flex items-center gap-1 font-medium">
                 Résumé <ArrowUpRight className="size-4" aria-hidden />
               </a>
-              <a href={`mailto:${EMAIL}`} className="ulink font-medium">
+              <a href="#contact" className="ulink font-medium">
                 Contact
               </a>
             </div>
@@ -289,4 +280,3 @@ export function Stage({ children }: { children: ReactNode }) {
     </div>
   );
 }
-

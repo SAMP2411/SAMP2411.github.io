@@ -1,2 +1,47 @@
 /* Shared final polish for legacy case-study documents; the primary tokens and components live in site.css. */
-.related-grid .project-card{height:100%}.related-grid .card-body{display:flex;flex-direction:column;height:calc(100% - auto)}.case-content a:not(.button){text-decoration-color:#ceff3866}.case-content a:not(.button):hover{text-decoration-color:#ceff38}.case-section>p:first-of-type{font-size:1.04rem}.page-header .eyebrow,.case-header>.eyebrow{display:inline-block;margin:.4rem 0}.domain-card h2,.experience-item h2{margin-top:0}.nav-links a.button{color:#10130a}.nav-links a.button:hover{color:#10130a}
+.related-grid .project-card {
+  height: 100%;
+}
+.related-grid .card-body {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - auto);
+}
+.case-content a:not(.button) {
+  text-decoration-color: #ceff3866;
+}
+.case-content a:not(.button):hover {
+  text-decoration-color: #ceff38;
+}
+.case-section > p:first-of-type {
+  font-size: 1.04rem;
+}
+.page-header .eyebrow,
+.case-header > .eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  margin: 0.45rem 0 1.15rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+.case-header > .text-link {
+  display: inline-flex;
+  margin: 0 0 0.45rem;
+  padding: 0.35rem 0;
+}
+.case-header h1 {
+  margin-top: 0.25rem;
+}
+.domain-card h2,
+.experience-item h2 {
+  margin-top: 0;
+}
+.nav-links a.button {
+  color: #10130a;
+}
+.nav-links a.button:hover {
+  color: #10130a;
+}
