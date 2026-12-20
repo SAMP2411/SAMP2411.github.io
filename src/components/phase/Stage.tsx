@@ -16,8 +16,15 @@ const MOTION_STORAGE_KEY = "portfolio-motion-v2";
 
 function SignatureMark() {
   return (
-    <svg className="signature-mark" viewBox="0 0 310 76" role="img" aria-label="Samarth Patel signature mark">
-      <text x="5" y="54">Samarth Patel</text>
+    <svg
+      className="signature-mark"
+      viewBox="0 0 310 76"
+      role="img"
+      aria-label="Samarth Patel signature mark"
+    >
+      <text x="5" y="54">
+        Samarth Patel
+      </text>
       <path d="M8 67 C82 60 146 72 220 65 S277 62 301 59" />
     </svg>
   );
@@ -49,7 +56,10 @@ export function Stage({ children }: { children: ReactNode }) {
     // Use the actual sticky travel so mobile browser chrome cannot change the pace.
     const progress = () => {
       const rect = wrap.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - canvas.clientHeight - (tailRef.current?.offsetHeight ?? 0));
+      const travel = Math.max(
+        1,
+        rect.height - canvas.clientHeight - (tailRef.current?.offsetHeight ?? 0),
+      );
       return 3 * Math.min(1, Math.max(0, -rect.top / travel));
     };
     const onScroll = () => sceneRef.current?.setProgress(progress());
@@ -96,7 +106,9 @@ export function Stage({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset["motion"] = motionOn ? "on" : "off";
     sceneRef.current?.setReduced(!motionOn);
-    return () => { delete document.documentElement.dataset["motion"]; };
+    return () => {
+      delete document.documentElement.dataset["motion"];
+    };
   }, [motionOn, mode]);
   const toggleMotion = () => {
     const next = !motionOn;
@@ -115,17 +127,19 @@ export function Stage({ children }: { children: ReactNode }) {
     <div ref={wrapRef} className="relative" data-scene-mode={mode}>
       {/* The scene stays pinned while the hero, the summary band and the direction panel scroll over it. */}
       <div className="robot-stage sticky top-0 h-svh overflow-clip bg-background">
-        {mode === "static" && <img
+        <img
           src={SCENE_STILLS.fallback.src}
-          alt={SCENE_STILLS.alt}
+          alt=""
+          aria-hidden="true"
           width={SCENE_STILLS.fallback.width}
           height={SCENE_STILLS.fallback.height}
           fetchPriority="high"
-          className="absolute inset-0 size-full object-contain"
-        />}
+          className={`absolute inset-0 size-full object-contain transition-opacity duration-1000 ${live ? "opacity-0" : "opacity-100"}`}
+        />
         <canvas
           ref={canvasRef}
-          role="img" aria-label={SCENE_STILLS.alt}
+          role="img"
+          aria-label={SCENE_STILLS.alt}
           className={`absolute inset-0 size-full transition-opacity duration-1000 ${live ? "opacity-100" : "opacity-0"}`}
         />
 
@@ -143,7 +157,9 @@ export function Stage({ children }: { children: ReactNode }) {
         >
           <div className="-translate-y-full pb-1 pl-px">
             <p className="meta smoked -translate-x-3 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] text-foreground">
-              <span className={phase === 2 ? "text-signal" : "text-primary"}>{["see", "interpret", "act"][phase]}</span>{" "}
+              <span className={phase === 2 ? "text-signal" : "text-primary"}>
+                {["see", "interpret", "act"][phase]}
+              </span>{" "}
               <span className="normal-case tracking-normal">{ANNOTATION[phase]}</span>
             </p>
             <span className="block h-7 w-px bg-linear-to-b from-foreground/70 to-transparent" />
@@ -156,8 +172,15 @@ export function Stage({ children }: { children: ReactNode }) {
               {CHAPTERS.map((chapter, i) => {
                 const on = live && motionOn && phase === i;
                 return (
-                  <li key={chapter.n} className={`transition-colors duration-500 ${on ? "text-foreground" : "text-foreground/45"}`}>
-                    <span className={`mr-1 ${on ? (i === 2 ? "text-signal" : "text-primary") : ""}`}>{chapter.n}</span>
+                  <li
+                    key={chapter.n}
+                    className={`transition-colors duration-500 ${on ? "text-foreground" : "text-foreground/45"}`}
+                  >
+                    <span
+                      className={`mr-1 ${on ? (i === 2 ? "text-signal" : "text-primary") : ""}`}
+                    >
+                      {chapter.n}
+                    </span>
                     {chapter.word}
                   </li>
                 );
@@ -166,23 +189,24 @@ export function Stage({ children }: { children: ReactNode }) {
             {mode === "static" && (
               <span className="meta text-[11px] text-foreground/70">Static view</span>
             )}
-              <button
-                type="button"
-                onClick={toggleMotion}
-                aria-label="Motion" aria-pressed={motionOn}
-                className="smoked inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] transition-colors hover:border-foreground/60 disabled:cursor-not-allowed disabled:text-muted-foreground"
-              >
-                {!motionOn ? (
-                  <>
-                    <Play className="size-3" aria-hidden /> Motion off
-                  </>
-                ) : (
-                  <>
-                    <Pause className="size-3" aria-hidden /> Motion on
-                  </>
-                )}
-                <span className="sr-only"> 3D sequence</span>
-              </button>
+            <button
+              type="button"
+              onClick={toggleMotion}
+              aria-label="Motion"
+              aria-pressed={motionOn}
+              className="smoked inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] transition-colors hover:border-foreground/60 disabled:cursor-not-allowed disabled:text-muted-foreground"
+            >
+              {!motionOn ? (
+                <>
+                  <Play className="size-3" aria-hidden /> Motion off
+                </>
+              ) : (
+                <>
+                  <Pause className="size-3" aria-hidden /> Motion on
+                </>
+              )}
+              <span className="sr-only"> 3D sequence</span>
+            </button>
             {live && motionOn && (
               <button
                 type="button"
@@ -198,7 +222,11 @@ export function Stage({ children }: { children: ReactNode }) {
       </div>
 
       <div className="pointer-events-none relative z-10 -mt-[100svh] overflow-x-clip">
-        <section id="top" aria-labelledby="hero-title" className="flex min-h-[92svh] flex-col justify-end px-5 pb-8 pt-44 sm:min-h-svh sm:px-10 lg:pb-10">
+        <section
+          id="top"
+          aria-labelledby="hero-title"
+          className="flex min-h-[92svh] flex-col justify-end px-5 pb-8 pt-44 sm:min-h-svh sm:px-10 lg:pb-10"
+        >
           <div className="ink-pool pointer-events-auto w-fit">
             <p className="meta text-foreground/85">
               Robotics Software Engineer <span className="text-primary">·</span> VLA
@@ -214,7 +242,8 @@ export function Stage({ children }: { children: ReactNode }) {
               I build the software that turns what a robot sees and is told into what it does.
             </p>
             <p className="meta mt-4 max-w-2xl text-[11px] leading-relaxed text-foreground/75 sm:text-xs">
-              Best fit: VLA &amp; robot learning · mobile autonomy · manipulation &amp; controls · embedded robotics.
+              Best fit: VLA &amp; robot learning · mobile autonomy · manipulation &amp; controls ·
+              embedded robotics.
             </p>
             <SignatureMark />
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-lg">
@@ -234,9 +263,7 @@ export function Stage({ children }: { children: ReactNode }) {
           </div>
         </section>
 
-        <div className="about-band relative">
-          {children}
-        </div>
+        <div className="about-band relative">{children}</div>
 
         <section
           id="direction"
@@ -245,12 +272,15 @@ export function Stage({ children }: { children: ReactNode }) {
         >
           <div className="direction-copy pointer-events-auto max-w-xl">
             <p className="meta text-primary">03 — Direction</p>
-            <h2 id="direction-title" className="display mt-3 text-[clamp(3rem,6vw,5.25rem)] leading-[0.95]">
+            <h2
+              id="direction-title"
+              className="display mt-3 text-[clamp(3rem,6vw,5.25rem)] leading-[0.95]"
+            >
               See, interpret, <em>act.</em>
             </h2>
             <p className="mt-3 text-[17px] leading-relaxed text-foreground sm:mt-4 sm:text-xl">
-              My current direction is humanoid vision-language-action: one system that connects what a robot sees, the
-              instruction it is given and the motion of its hands.
+              My current direction is humanoid vision-language-action: one system that connects what
+              a robot sees, the instruction it is given and the motion of its hands.
             </p>
           </div>
         </section>
@@ -259,3 +289,4 @@ export function Stage({ children }: { children: ReactNode }) {
     </div>
   );
 }
+

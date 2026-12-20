@@ -14,10 +14,10 @@ describe("project lists", () => {
     }
   });
 
-  it("features four listed projects, never the UGV, and leaves no filter empty", () => {
+  it("features all 13 listed projects and leaves no filter empty", () => {
     const featured = FEATURES.map((plate) => plate.slug);
-    expect(featured).toHaveLength(4);
-    expect(featured).not.toContain("unmanned-ground-vehicle");
+    expect(featured).toHaveLength(13);
+    expect(new Set(featured).size).toBe(13);
     for (const slug of featured)
       expect(PROJECTS.some((project) => project.slug === slug)).toBe(true);
     for (const item of FILTERS) expect(filterProjects(item.id).length).toBeGreaterThan(0);
@@ -38,3 +38,4 @@ describe("project lists", () => {
     }
   });
 });
+
