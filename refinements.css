@@ -27,11 +27,18 @@
   border-radius: 999px;
   background: var(--panel);
 }
-.case-header > .text-link {
-  display: block;
+.case-header-actions {
+  display: flex;
   width: fit-content;
+  align-items: center;
+  gap: 1rem;
   margin: 0 0 1.15rem;
+}
+.case-header-actions > .text-link {
   padding: 0.35rem 0;
+}
+.case-header-actions > .case-home-button {
+  padding: 0.45rem 0.85rem;
 }
 .case-header .button:empty,
 .case-header a:empty {
@@ -50,3 +57,4 @@
 .nav-links a.button:hover {
   color: #10130a;
 }
+
