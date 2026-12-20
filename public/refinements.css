@@ -28,9 +28,14 @@
   background: var(--panel);
 }
 .case-header > .text-link {
-  display: inline-flex;
-  margin: 0 0 0.45rem;
+  display: block;
+  width: fit-content;
+  margin: 0 0 1.15rem;
   padding: 0.35rem 0;
+}
+.case-header .button:empty,
+.case-header a:empty {
+  display: none !important;
 }
 .case-header h1 {
   margin-top: 0.25rem;
