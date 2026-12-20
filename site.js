@@ -23,34 +23,14 @@
     };
     document.body.dataset.motionProfile = groups[projectPath[1]] || 'systems';
   }
-  const navToggle = document.querySelector('.nav-toggle');
-  const nav = document.getElementById('primary-nav');
-  if (navToggle && nav) {
-    const setOpen = (open) => {
-      navToggle.setAttribute('aria-expanded', String(open));
-      nav.classList.toggle('is-open', open);
-    };
-    navToggle.hidden = false;
-    navToggle.setAttribute('aria-controls', nav.id);
-    setOpen(false);
-    navToggle.addEventListener('click', () => setOpen(navToggle.getAttribute('aria-expanded') !== 'true'));
-    nav.addEventListener('click', (event) => {
-      if (event.target.closest('a')) setOpen(false);
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        navToggle.focus();
-      }
-    });
-    document.addEventListener('click', (event) => {
-      if (!nav.contains(event.target) && !navToggle.contains(event.target)) setOpen(false);
-    });
-    document.documentElement.classList.add('nav-ready');
-  }
-
   const filters = [...document.querySelectorAll('button[data-filter]')];
   const cards = [...document.querySelectorAll('[data-domains]')];
+  const categoryAlias = { perception: 'vision-ai', 'industrial-ai': 'industrial' };
+  const readCategory = () => {
+    const params = new URLSearchParams(location.search);
+    const value = params.get('category') || params.get('domain');
+    return categoryAlias[value] || value || 'all';
+  };
   const count = document.getElementById('project-count');
   if (filters.length && cards.length) {
     const allowed = new Set(filters.map((button) => button.dataset.filter));
@@ -58,7 +38,7 @@
       const active = allowed.has(requested) ? requested : 'all';
       let visible = 0;
       cards.forEach((card) => {
-        const matches = active === 'all' || card.dataset.domains.toLowerCase().split(/\s+/).includes(active);
+        const matches = active === 'all' || card.dataset.domains.toLowerCase().split(/\s+/).some(id => (categoryAlias[id] || id) === active);
         card.hidden = !matches;
         if (matches) visible += 1;
       });
@@ -67,20 +47,22 @@
         button.setAttribute('aria-pressed', String(selected));
         button.classList.toggle('is-active', selected);
       });
-      if (count) count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
+      if (count) count.textContent = `Showing ${visible} of ${cards.length} projects`;
       if (updateURL) {
         const url = new URL(window.location.href);
-        if (active === 'all') url.searchParams.delete('domain');
-        else url.searchParams.set('domain', active);
-        window.history.replaceState(history.state, '', url);
+        url.searchParams.delete('domain');
+        if (active === 'all') url.searchParams.delete('category');
+        else url.searchParams.set('category', active);
+        if (url.href !== location.href) window.history.pushState(history.state, '', url);
+        window.dispatchEvent(new Event('categorychange'));
       }
     };
     filters.forEach((button) => {
       button.disabled = false;
       button.addEventListener('click', () => applyFilter(button.dataset.filter, true));
     });
-    applyFilter(new URL(window.location.href).searchParams.get('domain') || 'all');
-    window.addEventListener('popstate', () => applyFilter(new URL(window.location.href).searchParams.get('domain') || 'all'));
+    applyFilter(readCategory());
+    window.addEventListener('popstate', () => applyFilter(readCategory()));
   }
 
   const views = [...document.querySelectorAll('[data-view]')];
@@ -96,7 +78,7 @@
       const url = new URL(location.href);
       if (button.dataset.view === 'gallery') url.searchParams.set('view', 'gallery');
       else url.searchParams.delete('view');
-      history.replaceState(history.state, '', url);
+      if (url.href !== location.href) history.pushState(history.state, '', url);
       applyView();
     });
   });

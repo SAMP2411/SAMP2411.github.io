@@ -1,3 +1,4 @@
+import { navigation } from "../lib/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -108,8 +109,11 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" className="dark" data-motion="on">
       <head>
         <HeadContent />
+        <link rel="stylesheet" href="/navigation.css" />
+        <script defer src="/navigation.js" />
       </head>
       <body>
+        <header className="global-header" dangerouslySetInnerHTML={{ __html: navigation("/") }} />
         {children}
         <Scripts />
       </body>

@@ -8,6 +8,13 @@ const assetsDir = join(root, "assets");
 const parked = [];
 
 try {
+  // The committed homepage is a deployment artifact. Vite must render the React
+  // document instead of treating last release's HTML as its renderer template.
+  const homepage = join(root, "index.html");
+  const temporary = join(tmpdir(), `portfolio-index-${process.pid}.html`);
+  await rename(homepage, temporary);
+  parked.push({ source: homepage, backup: temporary });
+
   // GitHub Pages output is copied back to the repo root. Hide its old hashed
   // CSS while Vite rebuilds the same ?url asset, then restore it for the site.
   for (const name of await readdir(assetsDir).catch(() => [])) {
