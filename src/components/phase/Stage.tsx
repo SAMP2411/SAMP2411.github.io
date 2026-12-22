@@ -43,19 +43,6 @@ export function Stage({ children }: { children: ReactNode }) {
   const [motionOn, setMotionOn] = useState(true);
 
   useEffect(() => {
-    const saved = sessionStorage.getItem(MOTION_STORAGE_KEY);
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (saved) {
-      setMotionOn(saved === "on");
-      return;
-    }
-    setMotionOn(!preference.matches);
-    const followSystemPreference = (event: MediaQueryListEvent) => setMotionOn(!event.matches);
-    preference.addEventListener("change", followSystemPreference);
-    return () => preference.removeEventListener("change", followSystemPreference);
-  }, []);
-
-  useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     if (!wrap || !canvas) return;
@@ -88,9 +75,7 @@ export function Stage({ children }: { children: ReactNode }) {
         const scene = createPhaseScene(canvas, {
           label: labelRef.current,
           sweep: sweepRef.current,
-          reduced: sessionStorage.getItem(MOTION_STORAGE_KEY)
-            ? sessionStorage.getItem(MOTION_STORAGE_KEY) === "off"
-            : window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+          reduced: false,
           onPhase: setPhase,
           onReady: () => setMode("live"),
           onLost: () => setMode("static"),
@@ -290,4 +275,3 @@ export function Stage({ children }: { children: ReactNode }) {
     </div>
   );
 }
-

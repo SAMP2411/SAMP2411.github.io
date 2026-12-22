@@ -29,3 +29,52 @@ header.global-header{position:sticky;top:0;z-index:60;background:#0d1014f5;borde
     width: 240px;
   }
 }
+
+@media (min-width: 851px) {
+  #global-links > .nav-group:not(:has(.nav-cases)) { position: relative; }
+  #global-links > .nav-group:not(:has(.nav-cases)) > .nav-panel {
+    inset: 100% auto auto 0;
+    width: 240px;
+  }
+}
+.explorer-toolbar .view-switch {
+  display:flex;
+  flex-wrap:wrap;
+  padding:4px;
+  gap:4px;
+  border:1px solid #424c50;
+  border-radius:14px;
+  background:#101519;
+}
+.explorer-toolbar .view-switch legend { margin-bottom:10px; }
+.explorer-toolbar .view-switch button { margin:0; border:0; background:transparent; min-width:112px; }
+.explorer-toolbar .view-switch button[aria-pressed=true] { background:#ceff38; color:#111508; box-shadow:0 2px 8px #0005; }
+.compact-projects { grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:24px; }
+.compact-projects:not(.gallery-view) .project-card { display:grid; grid-template-columns:120px minmax(0,1fr); align-items:stretch; }
+.compact-projects:not(.gallery-view) .card-visual img { height:100%; min-height:180px; aspect-ratio:auto; object-fit:cover; }
+.compact-projects:not(.gallery-view) .card-body { padding:20px; }
+.compact-projects:not(.gallery-view) .card-title { font-size:clamp(1.2rem,2vw,1.5rem); }
+.compact-projects.gallery-view { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+.compact-projects.gallery-view .card-visual img { aspect-ratio:4/3; height:100%; }
+.compact-projects.gallery-view .card-body { padding:20px; }
+.compact-projects.gallery-view .card-title { font-size:clamp(1.2rem,2vw,1.55rem); }
+.resume-project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.resume-project { min-width:0; padding:22px; background:#141b20; border:1px solid #394348; border-radius:14px; }
+.resume-project .resume-domain { color:#ceff38; font:600 .75rem/1.5 monospace; text-transform:uppercase; letter-spacing:.08em; }
+.resume-project h3 { margin:.6rem 0 .8rem; font-size:1.35rem; line-height:1.2; }
+.resume-project h3 a { text-decoration:none; }
+.resume-project p { margin:0 0 1rem; line-height:1.55; font-size:1rem; }
+.resume-project .resume-stack { color:#d5ded3; font-size:.8rem; margin-bottom:0; }
+@media(max-width:600px) {
+  .resume-project-grid { grid-template-columns:1fr; }
+  .compact-projects:not(.gallery-view) .project-card { grid-template-columns:88px minmax(0,1fr); }
+  .compact-projects:not(.gallery-view) .card-body { padding:16px; }
+  .compact-projects:not(.gallery-view) .tags { display:none; }
+  .explorer-toolbar { gap:24px; }
+  .resume-project { padding:18px; }
+  .page-header { padding-top:clamp(2rem,8vw,4rem); }
+}
+@media print {
+ .resume-project { break-inside:avoid; padding:12px; background:none; color:#111; }
+ .resume-project .resume-domain,.resume-project .resume-stack { color:#333; }
+}
