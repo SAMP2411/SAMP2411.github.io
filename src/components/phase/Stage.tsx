@@ -66,9 +66,9 @@ export function Stage({ children }: { children: ReactNode }) {
           </div>
         
  <div className="trail" aria-hidden="true">
- <svg viewBox="0 0 640 200" fill="none" stroke="#a39880" strokeWidth="2">
+ <svg viewBox="0 0 640 200" fill="none" stroke="#617e9d" strokeWidth="2">
  <path className="survey" pathLength="1" d="M12 160V28h140v45h75V28h150v45h60V28h180v135h-99v-38h-70v38H281v-38h-75v38H12"/>
- <path id="route-line" d="M25 132Q70 40 136 89T273 86T420 93T606 85" stroke="#bf481d" strokeDasharray="5 6"/>
+ <path id="route-line" d="M25 132Q70 40 136 89T273 86T420 93T606 85" stroke="#77b9ff" strokeDasharray="5 6"/>
  </svg>
  <div className="driver" dangerouslySetInnerHTML={{__html:drawing("unmanned-ground-vehicle")}}/>
  </div>
