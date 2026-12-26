@@ -1,0 +1,131 @@
+{
+  "autonomous-industrial-inspection-robot": [
+    "Site + Asset Config",
+    "Gazebo + ROS 2",
+    "Nav2 Waypoints",
+    "Inspection Plugin",
+    "Report + Follow-up Decision",
+    "Mission Aggregation",
+    "InspectionResult",
+    "Visual / Thermal / Acoustic Evidence"
+  ],
+  "competitive-robotics": [
+    "PS4 Operator Input",
+    "Raspberry Pi Control",
+    "Task / Sequence Logic",
+    "Arduino Actuation",
+    "Motors + Mechanisms",
+    "Feedback + Iteration"
+  ],
+  "distributed-state-estimation": [
+    "Edge / Substation Device",
+    "Buildroot → Yocto Image",
+    "U-Boot",
+    "A/B Root Filesystem",
+    "Boot Validation / Rollback",
+    "Signed RAUC OTA",
+    "containerd Applications"
+  ],
+  "iiot-anomaly-detector": [
+    "Industrial Sensor Stream",
+    "MQTT Publisher",
+    "Broker / Topic",
+    "Python Subscriber",
+    "Plotly Dashboard",
+    "Anomaly Log",
+    "Isolation Forest",
+    "Preprocessing"
+  ],
+  "industrial-robot-operations-intelligence": [
+    "ROS 2 Inspection",
+    "Reports + Evidence",
+    "FleetWatch Sync",
+    "Operator Finding Workflow",
+    "Follow-up Mission Queue",
+    "Robot / WMS / PLC / Network Logs",
+    "Human-Reviewed Report",
+    "Evidence-Linked Hypotheses",
+    "Aligned Incident Timeline",
+    "Normalize + Asset Mapping",
+    "Safe Preview + Commit"
+  ],
+  "offline-face-recognition": [
+    "Camera Frame",
+    "Face Detection",
+    "Alignment + Pose Check",
+    "Embedding Extraction",
+    "Identity / Unknown",
+    "Similarity Decision",
+    "Live Embedding",
+    "Enrollment Store"
+  ],
+  "robot-fleet-observability-platform": [
+    "AMRs / 5-Robot Simulator",
+    "API Key + Tenant ID",
+    "FastAPI Ingestion",
+    "InfluxDB Time Series",
+    "Fleet KPIs + Alerts",
+    "Dashboard / OpenAPI / Grafana",
+    "JWT Operator Access",
+    "Tenant-Scoped Fleet API"
+  ],
+  "rst-hackathon": [
+    "Camera Observation",
+    "Target Tracking",
+    "Coordinate Transform",
+    "Throw Strategy",
+    "Observe + Retry",
+    "Throw Execution",
+    "Robot Command / IK"
+  ],
+  "so101-robot-learning": [
+    "Task Definition",
+    "Context / Demonstrations",
+    "Zero / Few / In-Context",
+    "Action Generation",
+    "Hardware Transfer",
+    "Method Comparison",
+    "Trial Logging",
+    "Pick-and-Place"
+  ],
+  "telepresence-robot": [
+    "LiDAR + IMU + Encoders",
+    "ROS Topics + TF",
+    "GMapping",
+    "Saved Occupancy Map",
+    "Arduino Motor Control",
+    "cmd_vel",
+    "move_base + DWA",
+    "AMCL Localization"
+  ],
+  "turtlebot3-navigation": [
+    "Sensors + Odometry",
+    "TF2 Tree",
+    "SLAM / Saved Map",
+    "AMCL Pose",
+    "TurtleBot3 Base",
+    "cmd_vel",
+    "Local Controller + Costmap",
+    "Global Planner"
+  ],
+  "unmanned-ground-vehicle": [
+    "GPS",
+    "IMU",
+    "Sensor Preprocessing",
+    "Kalman Filter",
+    "Drive Commands",
+    "PID Controller",
+    "Waypoint Error",
+    "Position + Heading"
+  ],
+  "ur10-manipulator": [
+    "Target Pose / Config",
+    "Forward + Inverse Kinematics",
+    "Damped Least Squares",
+    "Joint Ordering",
+    "Hardware Execution",
+    "Simulation Validation",
+    "JointTrajectory Message",
+    "Trajectory Generation"
+  ]
+}

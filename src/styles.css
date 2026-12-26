@@ -604,8 +604,7 @@ html[data-motion="off"] * {
   background: linear-gradient(180deg, #090b0e1a 0%, transparent 36%, #090b0e18 54%, #090b0edc 100%);
   pointer-events: none;
 }
-.project-tile-image,
-.project-tile-reveal-image {
+.project-tile-image {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -621,14 +620,7 @@ html[data-motion="off"] * {
   filter: brightness(0.84) saturate(0.9);
   transform: scale(1.015);
 }
-.project-tile-reveal-image {
-  z-index: 0;
-  object-fit: contain;
-  padding: 0.45rem;
-  background: #07111a;
-  opacity: 0.72;
-  transform: scale(1.08);
-}
+
 .project-tile-shards {
   position: absolute;
   z-index: 2;
@@ -796,11 +788,7 @@ html[data-motion="off"] * {
   opacity: 0.12;
   transform: scale(1.045);
 }
-.project-tile:has(.project-tile-link:focus-visible) .project-tile-reveal-image,
-.project-tile.previewing .project-tile-reveal-image {
-  opacity: 1;
-  transform: scale(1);
-}
+
 .project-tile:has(.project-tile-link:focus-visible) .project-tile-shards span,
 .project-tile.previewing .project-tile-shards span {
   opacity: 1;
@@ -960,7 +948,6 @@ html[data-motion="off"] * {
   .project-tile,
   .project-tile-link,
   .project-tile-image,
-  .project-tile-reveal-image,
   .project-tile-shards span,
   .project-tile-caption,
   .project-tile-summary,
@@ -973,7 +960,6 @@ html[data-motion="off"] * {
 html[data-motion="off"] .project-tile,
 html[data-motion="off"] .project-tile-link,
 html[data-motion="off"] .project-tile-image,
-html[data-motion="off"] .project-tile-reveal-image,
 html[data-motion="off"] .project-tile-shards span,
 html[data-motion="off"] .project-tile-caption {
   transition: none !important;
@@ -1078,12 +1064,59 @@ html[data-motion="off"] .project-tile-caption {
 /* Keep the diagram and case study copy in separate rows during the wipe. */
 .project-tile { container-type: inline-size; min-height: 23rem; }
 .project-tile-art { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #0c0f13; }
-.project-tile-art .project-tile-reveal-image {
+.project-tile { display: grid; aspect-ratio: auto; }
+.project-tile .project-tile-link { position: relative; display: grid; }
+.project-tile .project-tile-art { position: relative; grid-template-rows: 1fr auto; }
+.card-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  padding: 2.2rem 1rem 1rem;
+  align-content: center;
+  font: 500 clamp(.81rem, 3.5cqw, .97rem)/1.2 var(--font-sans, sans-serif);
+  opacity: 0;
+  pointer-events: none;
+}
+.project-tile:is(.previewing, :has(.project-tile-link:focus-visible)) .card-flow { opacity: 1; }
+.flow-step {
   position: relative;
-  grid-row: 1;
-  min-height: 0;
-  padding: 1.75rem .45rem 0;
-  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 46px;
+  padding: .38rem .48rem;
+  border: 1px solid #667b46;
+  background: #191f25;
+  border-radius: .65rem;
+  color: #f0eee7;
+  overflow-wrap: anywhere;
+}
+.flow-step b { font: 600 .7rem monospace; color: var(--primary); }
+.flow-step svg {
+  position: absolute;
+  width: 20px;
+  height: 10px;
+  stroke: var(--primary);
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+.flow-step .right { left: calc(100% + 3px); }
+.flow-step .left { right: calc(100% + 3px); transform: rotate(180deg); }
+.flow-step .down { top: calc(100% + 6px); left: calc(50% - 10px); transform: rotate(90deg) scale(.85); }
+@keyframes flow-light {
+  0% { background: #191f25; border-color: #667b46; }
+  32%,52% { background: #394e1c; border-color: var(--primary); box-shadow: 0 0 12px #ceff3826; }
+  100% { background: #222e1b; border-color: #98b94e; }
+}
+@keyframes flow-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="on"] .project-tile:is(.previewing, :has(.project-tile-link:focus-visible)) .flow-step {
+    animation: flow-light .78s ease-in-out calc(.5s + var(--step) * .38s) both;
+  }
+  html[data-motion="on"] .project-tile:is(.previewing, :has(.project-tile-link:focus-visible)) .flow-step path {
+    stroke-dasharray: 1;
+    animation: flow-draw .34s ease-in-out calc(.59s + var(--step) * .38s) both;
+  }
 }
 .project-tile-art .project-tile-caption { position: relative; grid-row: 2; padding-top: .4rem; }
 .project-tile:is(.previewing, :has(.project-tile-link:focus-visible)) .project-tile-image { opacity: 0; }
@@ -1124,7 +1157,7 @@ html[data-motion="off"] .project-tile-caption {
 }
 @media (any-pointer: coarse), (hover: none) {
   .flow-toggle { display: block; }
-  .project-tile-art .project-tile-reveal-image { padding-top: 3.2rem; }
+  .card-flow { padding-top: 3.7rem; }
 }
 @container (max-width: 395px) {
   .project-tile-caption .project-tile-stack { display: none; }

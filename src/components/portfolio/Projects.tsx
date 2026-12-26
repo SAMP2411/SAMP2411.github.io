@@ -1,3 +1,4 @@
+import flows from "@/lib/card-flows.json";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -42,6 +43,38 @@ function ProjectGallery({ projects }: { projects: Project[] }) {
   );
 }
 
+// Alternate row direction so each connector leads to the next numbered step.
+function CardFlow({ steps }: { steps: string[] }) {
+  return (
+    <span className="card-flow" aria-hidden="true">
+      {steps.map((label, i) => {
+        const row = Math.floor(i / 2);
+        const reverse = row % 2 === 1;
+        const direction = i % 2 ? "down" : reverse ? "left" : "right";
+        return (
+          <span
+            className="flow-step"
+            key={i}
+            style={{
+              gridRow: row + 1,
+              gridColumn: reverse ? 2 - i % 2 : 1 + i % 2,
+              "--step": i,
+            } as React.CSSProperties}
+          >
+            <b>{i + 1}</b>
+            <span>{label}</span>
+            {i < steps.length - 1 && (
+              <svg className={direction} viewBox="0 0 24 12" fill="none">
+                <path d="M1 6H22M17 1L22 6L17 11" pathLength="1" />
+              </svg>
+            )}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 function Feature({ plate, project, index }: { plate: Plate; project: Project; index: number }) {
   const [preview, setPreview] = useState(false);
   return (
@@ -72,15 +105,7 @@ function Feature({ plate, project, index }: { plate: Plate; project: Project; in
           className="project-tile-art"
           style={{ "--tile-image": `url("${plate.src}")` } as React.CSSProperties}
         >
-          <span className="project-tile-reveal-image" aria-hidden="true">
-            <img className="size-full object-contain"
-            src={`/assets/flowcharts/${project.slug}.svg`}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-          />
-          </span>
+          <CardFlow steps={flows[project.slug as keyof typeof flows]} />
           <img
             className="project-tile-image"
             src={plate.src}

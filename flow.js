@@ -1,11 +1,13 @@
 /* Use a shadow root per diagram so their SVG styles and marker IDs stay isolated. */
 (() => {
+  if (window.flowInitialized) return;
+  window.flowInitialized = true;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const playing = new Map();
   const sources = new WeakMap();
   const enabled = () => !reduced.matches && document.documentElement.dataset.motion !== "off";
 
-  async function sequence(src, preview) {
+  async function sequence(src) {
     const response = await fetch(src);
     if (!response.ok) throw new Error("Diagram unavailable");
     const svg = new DOMParser().parseFromString(await response.text(), "image/svg+xml").documentElement;
@@ -14,8 +16,8 @@
     const steps = svg.querySelectorAll("g > rect, rect.box");
     const links = svg.querySelectorAll("path[marker-end], path.arrow");
     if (!steps.length || links.length !== steps.length - 1) throw new Error("Unexpected diagram");
-    const beat = preview ? 185 : 260;
-    const delay = preview ? 400 : 60;
+    const beat = 440;
+    const delay = 150;
     const style = svg.ownerDocument.createElementNS(svg.namespaceURI, "style");
     style.textContent = `
       @keyframes light {
@@ -33,7 +35,7 @@
     `;
     svg.append(style);
     steps.forEach((step, i) => {
-      step.style.animation = `light ${beat * 1.8}ms ease-out ${delay + i * beat}ms forwards`;
+      step.style.animation = `light ${beat * 2}ms ease-in-out ${delay + i * beat}ms forwards`;
     });
     links.forEach((link, i) => {
       link.setAttribute("pathLength", "1");
@@ -49,14 +51,14 @@
     host.shadowRoot?.replaceChildren(document.createElement("slot"));
   }
 
-  async function play(host, preview) {
+  async function play(host) {
     if (!enabled() || playing.has(host)) return;
     const token = {};
     playing.set(host, token);
     try {
       const url = new URL(host.querySelector("img").src);
       if (url.origin !== location.origin || !/^\/assets\/flowcharts\/[a-z0-9-]+\.svg$/.test(url.pathname)) return;
-      if (!sources.has(host)) sources.set(host, sequence(url.href, preview));
+      if (!sources.has(host)) sources.set(host, sequence(url.href));
       const svg = await sources.get(host);
       if (playing.get(host) !== token) return;
       const root = host.shadowRoot || host.attachShadow({ mode: "open" });
@@ -67,12 +69,20 @@
     }
   }
 
+  const visible = new Set();
+  const buttons = new Map();
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.intersectionRatio >= .22) play(entry.target, false);
-      else if (!entry.isIntersecting) stop(entry.target);
+      if (entry.intersectionRatio >= .32) {
+        visible.add(entry.target);
+        play(entry.target);
+      } else if (!entry.isIntersecting) {
+        visible.delete(entry.target);
+        stop(entry.target);
+      }
     }
-  }, { threshold: [0, .22] });
+  }, { threshold: [0, .32] });
+
   document.querySelectorAll('.flowchart-image[src*="/flowcharts/"]').forEach(img => {
     const host = document.createElement("div");
     host.setAttribute("role", "img");
@@ -80,28 +90,28 @@
     host.style.aspectRatio = img.getAttribute("width") + " / " + img.getAttribute("height");
     img.replaceWith(host);
     host.append(img);
+    const replay = document.createElement("button");
+    replay.type = "button";
+    replay.textContent = "↻ Replay flow";
+    replay.className = "button small";
+    replay.style.cssText = "background:#191f25;color:#ceff38;margin:.65rem .25rem 0;cursor:pointer";
+    replay.addEventListener("click", () => {
+      stop(host);
+      play(host);
+    });
+    host.after(replay);
+    buttons.set(host, replay);
     observer.observe(host);
   });
 
-  // Delegate events so replacing the filtered gallery doesn't lose previews.
   function sync() {
-    const active = new Set(document.querySelectorAll(
-      ".project-tile:is(:has(.project-tile-link:focus-visible), .previewing) .project-tile-reveal-image"
-    ));
-    for (const img of playing.keys()) {
-      if (!enabled() || !img.isConnected || (img.matches(".project-tile-reveal-image") && !active.has(img))) stop(img);
+    for (const [host, button] of buttons) {
+      button.style.display = enabled() ? "inline-flex" : "none";
+      if (!enabled()) stop(host);
+      else if (visible.has(host)) play(host);
     }
-    active.forEach(img => play(img, true));
   }
-  const gallery = document.querySelector("#work");
-  if (gallery) new MutationObserver(sync).observe(gallery, {
-    attributes: true, attributeFilter: ["class"], childList: true, subtree: true
-  });
-  for (const type of ["focusin", "focusout"]) {
-    document.addEventListener(type, event => {
-      if (event.target.closest?.(".project-tile")) requestAnimationFrame(sync);
-    });
-  }
+  sync();
   reduced.addEventListener("change", sync);
   new MutationObserver(sync).observe(document.documentElement, { attributes:true, attributeFilter:["data-motion"] });
 })();
