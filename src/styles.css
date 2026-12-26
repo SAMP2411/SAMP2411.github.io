@@ -795,17 +795,17 @@ html[data-motion="off"] * {
   }
 }
 
-/* The photo and the brief share a fixed landscape frame. */
+/* The photo and the brief share the original near-square frame. */
 .project-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
-  gap: clamp(1rem, 1.8vw, 1.6rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: clamp(.9rem, 1.8vw, 1.5rem);
   margin: 2rem 0;
 }
 .project-tile {
   position: relative;
   container-type: inline-size;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1.04 / 1;
   min-width: 0;
   --ease: cubic-bezier(.22,.75,.22,1);
 }
@@ -859,27 +859,17 @@ html[data-motion="off"] * {
   border: 1px solid #ffffff26;
   pointer-events: none;
 }
-/* A lime leading edge passes across the image just ahead of the brief. */
-.project-tile-art::before, .project-tile-caption {
-  clip-path: polygon(0 0, 0 0, -22% 100%, -22% 100%);
-  transition: clip-path .55s var(--ease);
-}
-.project-tile-art::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: var(--primary);
-  transition-delay: .055s;
-}
+/* A bowed edge erases the photo from the top. The final radius clears both corners. */
 .project-tile-caption {
+  clip-path: ellipse(100% 0% at 50% 0%);
+  transition: clip-path .56s cubic-bezier(.45,0,.2,1);
   z-index: 2;
   background: radial-gradient(ellipse at top right, #222d28, transparent 70%), #101419;
-  padding: 4% 5%;
+  padding: 6%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2.2cqw;
+  gap: 3cqw;
 }
 .project-tile-caption > * {
   margin: 0;
@@ -888,9 +878,9 @@ html[data-motion="off"] * {
   transition: opacity .16s, transform .25s var(--ease);
 }
 .project-tile-caption .meta { color: var(--primary); font-size: clamp(.62rem, 1.85cqw, .78rem); }
-.project-tile-caption h3 { font-size: min(5.3cqw, 2.2rem); line-height: 1.03; }
+.project-tile-caption h3 { font-size: clamp(1.25rem, 6.4cqw, 2.2rem); line-height: 1.03; }
 .short-title { display: none; }
-.project-tile-summary { color: #dee2dd; font-size: clamp(.83rem, 2.8cqw, 1.1rem); line-height: 1.35; }
+.project-tile-summary { color: #dee2dd; font-size: clamp(.86rem, 3.8cqw, 1.1rem); line-height: 1.35; }
 .project-tile-stack, .project-tile-open { display: flex; align-items: center; gap: .5rem; }
 .project-tile-stack li {
   border: 1px solid #ffffff35;
@@ -901,13 +891,11 @@ html[data-motion="off"] * {
 .project-tile-open { color: var(--primary); font-weight: 600; font-size: clamp(.8rem, 2.6cqw, 1rem); }
 .project-tile-open svg { width: 1em; height: 1em; }
 .project-tile:is(.previewing,:has(.project-tile-link:focus-visible)) {
-  .project-tile-image { transform: scale(1.075); }
-  .project-tile-art::before, .project-tile-caption {
-    clip-path: polygon(0 0, 122% 0, 100% 100%, 0 100%);
-    transition-duration: .68s;
-    transition-delay: 0s;
+  .project-tile-image { transform: scale(1.045); }
+  .project-tile-caption {
+    clip-path: ellipse(100% 118% at 50% 0%);
+    transition-duration: .76s;
   }
-  .project-tile-caption { transition-delay: .055s; }
   .project-tile-caption > * {
     opacity: 1;
     transform: translateY(0);
@@ -936,18 +924,26 @@ html[data-motion="off"] * {
   .brief-toggle { display: grid; }
   .project-tile-caption h3, .project-tile-caption .meta { padding-right: 42px; }
 }
-@container (max-width: 570px) {
+@media (hover: none), (max-width: 760px) {
+  .project-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+  }
+}
+@media (max-width: 390px) {
+  .project-tile { aspect-ratio: .96 / 1; }
+}
+.project-tile-stack { flex-wrap: wrap; }
+@container (max-width: 395px) {
   .project-tile-stack { display: none; }
 }
-@container (max-width: 450px) {
+@container (max-width: 335px) {
   .project-tile-caption .meta, .full-title { display: none; }
   .short-title { display: inline; }
-  .project-tile-caption { justify-content: space-evenly; gap: 1cqw; }
-  .project-tile-summary { font-size: clamp(.76rem, 3.85cqw, .95rem); line-height: 1.23; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .project-tile *, .project-tile-art::before { transition: none !important; }
+  .project-tile * { transition: none !important; }
 }
-html[data-motion="off"] .project-tile *, html[data-motion="off"] .project-tile-art::before {
+html[data-motion="off"] .project-tile * {
   transition: none !important;
 }
