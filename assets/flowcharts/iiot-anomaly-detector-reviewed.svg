@@ -2,7 +2,7 @@
 <title id="iiot-title">IIoT anomaly detection: source-reviewed architecture</title>
 <desc id="iiot-desc">Main alert loop: locally simulated readings, Isolation Forest prediction, anomaly selection and MQTT alert publication. Separate offline scripts generate a tabular dataset and visualize anomaly results with Matplotlib. This diagram reconstructs the source structure; it does not establish measured performance.</desc>
 <defs>
- <marker id="iiot-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="m1 1 8 4-8 4" fill="none" stroke="#67d7d8" stroke-width="1.5"/></marker>
+ <marker id="iiot-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="m1 1 8 4-8 4" fill="none" stroke="#ceff38" stroke-width="1.5"/></marker>
  <style>
   text{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
   .heading{fill:#f0f5f7;font-size:22px;font-weight:650}
@@ -13,11 +13,11 @@
   .arrow{fill:none;stroke:#67d7d8;stroke-width:2;marker-end:url(#iiot-arrow)}
  </style>
 </defs>
-<rect width="1100" height="940" rx="20" fill="#0c1620"/>
+<rect width="1100" height="940" rx="20" fill="#0c0f13"/>
 <text x="48" y="54" class="label">INDUSTRIAL AI / EXPLANATORY ARCHITECTURE</text>
-<text x="48" y="103" fill="#f0f5f7" font-size="34" font-weight="700">IIoT Anomaly Detector</text>
+<text x="48" y="103" fill="#f0eee7" font-size="34" font-weight="700">IIoT Anomaly Detector</text>
 <text x="48" y="137" class="body">Simulated measurements → anomaly prediction → alert publication</text>
-<path d="M48 166h1004" stroke="#304656"/>
+<path d="M48 166h1004" stroke="#434b50"/>
 <text x="48" y="203" class="label">ALERT LOOP · ai_agent.py</text>
 <text x="714" y="203" class="label">SEPARATE OFFLINE SCRIPTS</text>
 <rect class="box" x="48" y="226" width="602" height="112" rx="12"/>
@@ -40,12 +40,12 @@
 <text x="72" y="771" class="heading">MQTT publication</text>
 <text x="72" y="798" class="body">Publish anomaly alerts for downstream monitoring</text>
 <!-- These tools are intentionally disconnected from the live-style alert loop. -->
-<rect x="694" y="226" width="358" height="206" rx="12" fill="#111f2b" stroke="#3b5566"/>
+<rect x="694" y="226" width="358" height="206" rx="12" fill="#191f25" stroke="#798f49"/>
 <text x="718" y="263" class="heading">Dataset generation</text>
 <text x="718" y="302" class="body">Create 1,000 simulated rows</text>
 <text x="718" y="332" class="body">for tabular experimentation.</text>
 <text x="718" y="395" class="meta">simulate_sensor_data.py</text>
-<rect x="694" y="460" width="358" height="206" rx="12" fill="#111f2b" stroke="#3b5566"/>
+<rect x="694" y="460" width="358" height="206" rx="12" fill="#191f25" stroke="#798f49"/>
 <text x="718" y="497" class="heading">Offline visualization</text>
 <text x="718" y="536" class="body">Explore anomaly results</text>
 <text x="718" y="566" class="body">using Matplotlib.</text>
@@ -53,7 +53,7 @@
 <text x="714" y="711" class="meta">Separate exploratory tools;</text>
 <text x="714" y="736" class="meta">not a subscriber inference stage</text>
 <text x="714" y="761" class="meta">or a real-time web dashboard.</text>
-<path d="M48 851h1004" stroke="#304656"/>
+<path d="M48 851h1004" stroke="#434b50"/>
 <text x="48" y="885" class="meta">Evidence boundary: source-reviewed prototype structure, not a performance benchmark.</text>
 <text x="48" y="912" class="meta">No verified end-to-end latency or labelled fault-classification accuracy is asserted.</text>
 </svg>
