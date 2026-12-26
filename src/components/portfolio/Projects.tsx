@@ -1,3 +1,4 @@
+import { drawing } from "@/lib/drawings";
 import { ArrowUpRight } from "lucide-react";
 import {
   FEATURES,
@@ -46,34 +47,8 @@ function Feature({ plate, project, index }: { plate: Plate; project: Project; in
       }}
     >
       <a href={project.url} className="project-tile-link">
-        <div
-          className="project-tile-art"
-          style={{ "--tile-image": `url("${plate.src}")` } as React.CSSProperties}
-        >
-          <img
-            className="project-tile-reveal-image"
-            src={`/assets/flowcharts/${project.slug}.svg`}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-          />
-          <img
-            className="project-tile-image"
-            src={plate.src}
-            alt=""
-            aria-hidden="true"
-            width={plate.width}
-            height={plate.height}
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="project-tile-shards" aria-hidden="true">
-            {Array.from({ length: 5 }, (_, slice) => (
-              <span key={slice} style={{ "--slice": slice } as React.CSSProperties} />
-            ))}
-          </div>
-          <span className="project-tile-index meta">{String(index + 1).padStart(2, "0")}</span>
+        <div className="project-tile-art">
+          <div dangerouslySetInnerHTML={{__html:drawing(project.slug)}}/>
           <div className="project-tile-caption">
             <p className="meta">
               {project.category} <span aria-hidden="true">·</span> {project.timeline}

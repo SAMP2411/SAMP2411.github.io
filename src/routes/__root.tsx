@@ -110,6 +110,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
         <link rel="stylesheet" href="/navigation.css" />
+        <link rel="stylesheet" href="/journal.css" />
         <script defer src="/navigation.js" />
       </head>
       <body>

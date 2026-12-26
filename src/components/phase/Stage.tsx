@@ -1,219 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
-import { RESUME_URL, SCENE_STILLS } from "@/lib/portfolio-data";
-import type { PhaseScene } from "./scene";
+import { useState, type ReactNode } from "react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { RESUME_URL } from "@/lib/portfolio-data";
+import { drawing } from "@/lib/drawings";
 
-const CHAPTERS = [
-  { n: "01", word: "See" },
-  { n: "02", word: "Interpret" },
-  { n: "03", word: "Act" },
-];
-
-const ANNOTATION = ["object · unresolved", "“pick up the sphere”", "grasp → lift"];
-
-type Mode = "poster" | "live" | "static";
-const MOTION_STORAGE_KEY = "portfolio-motion-v2";
-
-function SignatureMark() {
-  return (
-    <svg
-      className="signature-mark"
-      viewBox="0 0 310 76"
-      role="img"
-      aria-label="Samarth Patel signature mark"
-    >
-      <text x="5" y="54">
-        Samarth Patel
-      </text>
-      <path d="M8 67 C82 60 146 72 220 65 S277 62 301 59" />
-    </svg>
-  );
-}
-
-/** One pinned scene runs continuously beneath the three sections. */
 export function Stage({ children }: { children: ReactNode }) {
-  const tailRef = useRef<HTMLDivElement>(null);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const labelRef = useRef<HTMLDivElement>(null);
-  const sweepRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<PhaseScene | null>(null);
-  const [mode, setMode] = useState<Mode>("poster");
-  const [phase, setPhase] = useState(2);
-  const [motionOn, setMotionOn] = useState(true);
-
-  useEffect(() => {
-    const wrap = wrapRef.current;
-    const canvas = canvasRef.current;
-    if (!wrap || !canvas) return;
-    let cancelled = false;
-    let inView = true;
-    // Use the actual sticky travel so mobile browser chrome cannot change the pace.
-    const progress = () => {
-      const rect = wrap.getBoundingClientRect();
-      const travel = Math.max(
-        1,
-        rect.height - canvas.clientHeight - (tailRef.current?.offsetHeight ?? 0),
-      );
-      return 3 * Math.min(1, Math.max(0, -rect.top / travel));
-    };
-    const onScroll = () => sceneRef.current?.setProgress(progress());
-    // The scene stops drawing while it is off screen or the tab is hidden.
-    const sync = () => sceneRef.current?.setActive(inView && !document.hidden);
-    const observer = new IntersectionObserver((entries) => {
-      inView = entries[0]?.isIntersecting ?? true;
-      sync();
-    });
-    observer.observe(wrap);
-    document.addEventListener("visibilitychange", sync);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    import("./scene")
-      .then(({ createPhaseScene }) => {
-        if (cancelled) return;
-        const scene = createPhaseScene(canvas, {
-          label: labelRef.current,
-          sweep: sweepRef.current,
-          reduced: false,
-          onPhase: setPhase,
-          onReady: () => setMode("live"),
-          onLost: () => setMode("static"),
-        });
-        sceneRef.current = scene;
-        scene.setProgress(progress());
-        sync();
-        if (import.meta.env.DEV) (window as unknown as { __phase?: PhaseScene }).__phase = scene;
-      })
-      .catch(() => setMode("static"));
-
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      sceneRef.current?.dispose();
-      sceneRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset["motion"] = motionOn ? "on" : "off";
-    sceneRef.current?.setReduced(!motionOn);
-    return () => {
-      delete document.documentElement.dataset["motion"];
-    };
-  }, [motionOn, mode]);
-  const toggleMotion = () => {
-    const next = !motionOn;
-    setMotionOn(next);
-    sessionStorage.setItem(MOTION_STORAGE_KEY, next ? "on" : "off");
-  };
-
-  const live = mode === "live";
-  // Replays the opening film; it only plays over the first viewport, so return there first.
-  const replay = () => {
-    sceneRef.current?.replay();
-    if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  return (
-    <div ref={wrapRef} className="relative" data-scene-mode={mode}>
-      {/* The scene stays pinned while the hero, the summary band and the direction panel scroll over it. */}
-      <div className="robot-stage sticky top-0 h-svh overflow-clip bg-background">
-        <canvas
-          ref={canvasRef}
-          role="img"
-          aria-label={SCENE_STILLS.alt}
-          className="absolute inset-0 size-full"
-        />
-
-        {/* Scroll transitions drawn over the scene and under the text: a light sweep. */}
-        <div
-          ref={sweepRef}
-          aria-hidden
-          className="light-sweep pointer-events-none absolute inset-y-[-10%] left-0 w-full opacity-0 mix-blend-screen"
-        />
-
-        <div
-          ref={labelRef}
-          aria-hidden
-          className={`pointer-events-none absolute left-0 top-0 opacity-0 transition-opacity duration-300 ${live ? "" : "hidden"}`}
-        >
-          <div className="-translate-y-full pb-1 pl-px">
-            <p className="meta smoked -translate-x-3 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] text-foreground">
-              <span className={phase === 2 ? "text-signal" : "text-primary"}>
-                {["see", "interpret", "act"][phase]}
-              </span>{" "}
-              <span className="normal-case tracking-normal">{ANNOTATION[phase]}</span>
-            </p>
-            <span className="block h-7 w-px bg-linear-to-b from-foreground/70 to-transparent" />
-          </div>
-        </div>
-
-        <div className="absolute inset-x-5 top-[4.5rem] z-20 sm:inset-x-10 lg:inset-x-auto lg:bottom-8 lg:right-10 lg:top-auto lg:w-[25rem]">
-          <div className="motion-bar flex flex-wrap items-center gap-2">
-            <ol className="meta flex min-w-0 gap-x-4 text-[11px] sm:text-xs" aria-label="Sequence">
-              {CHAPTERS.map((chapter, i) => {
-                const on = live && motionOn && phase === i;
-                return (
-                  <li
-                    key={chapter.n}
-                    className={`transition-colors duration-500 ${on ? "text-foreground" : "text-foreground/45"}`}
-                  >
-                    <span
-                      className={`mr-1 ${on ? (i === 2 ? "text-signal" : "text-primary") : ""}`}
-                    >
-                      {chapter.n}
-                    </span>
-                    {chapter.word}
-                  </li>
-                );
-              })}
-            </ol>
-            {mode === "static" && (
-              <span className="meta text-[11px] text-foreground/70">Static view</span>
-            )}
-            <button
-              type="button"
-              onClick={toggleMotion}
-              aria-label="Motion"
-              aria-pressed={motionOn}
-              className="smoked inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] transition-colors hover:border-foreground/60 disabled:cursor-not-allowed disabled:text-muted-foreground"
-            >
-              {!motionOn ? (
-                <>
-                  <Play className="size-3" aria-hidden /> Motion off
-                </>
-              ) : (
-                <>
-                  <Pause className="size-3" aria-hidden /> Motion on
-                </>
-              )}
-              <span className="sr-only"> 3D sequence</span>
-            </button>
-            {live && motionOn && (
-              <button
-                type="button"
-                onClick={replay}
-                className="smoked col-start-2 inline-flex shrink-0 items-center gap-2 justify-self-end rounded-full px-3.5 py-1.5 text-[13px] transition-colors hover:border-foreground/60"
-              >
-                <RotateCcw className="size-3" aria-hidden /> Play intro
-                <span className="sr-only"> opening film</span>
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className="pointer-events-none relative z-10 -mt-[100svh] overflow-x-clip">
-        <section
-          id="top"
-          aria-labelledby="hero-title"
-          className="flex min-h-[92svh] flex-col justify-end px-5 pb-8 pt-44 sm:min-h-svh sm:px-10 lg:pb-10"
-        >
-          <div className="ink-pool pointer-events-auto w-fit">
+ const [paused,setPaused]=useState(false);
+ return <div className="journal" data-paused={paused}>
+ <section id="top" aria-labelledby="hero-title">
+ <div className="ink-pool pointer-events-auto w-fit">
             <p className="meta text-foreground/85">
               Robotics Software Engineer <span className="text-primary">·</span> VLA
             </p>
@@ -231,7 +25,7 @@ export function Stage({ children }: { children: ReactNode }) {
               Best fit: VLA &amp; robot learning · mobile autonomy · manipulation &amp; controls ·
               embedded robotics.
             </p>
-            <SignatureMark />
+            
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-lg">
               <a
                 href="#work"
@@ -247,16 +41,17 @@ export function Stage({ children }: { children: ReactNode }) {
               </a>
             </div>
           </div>
-        </section>
-
-        <div className="about-band relative">{children}</div>
-
-        <section
-          id="direction"
-          aria-labelledby="direction-title"
-          className="relative scroll-mt-16 px-5 sm:px-10"
-        >
-          <div className="direction-copy pointer-events-auto max-w-xl">
+        
+ <div className="companion">
+ <div dangerouslySetInnerHTML={{__html:drawing("hero")}}/>
+ <button type="button" aria-pressed={!paused} onClick={()=>{
+ document.documentElement.dataset.motion=paused?"on":"off";
+ setPaused(!paused)
+ }}>Motion {paused?"off":"on"}</button>
+ </div>
+ </section>
+ {children}
+ <section id="direction"><div className="direction-copy pointer-events-auto max-w-xl">
             <p className="meta text-primary">03 — Direction</p>
             <h2
               id="direction-title"
@@ -269,9 +64,13 @@ export function Stage({ children }: { children: ReactNode }) {
               a robot sees, the instruction it is given and the motion of its hands.
             </p>
           </div>
-        </section>
-        <div ref={tailRef} aria-hidden className="scene-tail" />
-      </div>
-    </div>
-  );
+        
+ <div className="trail" aria-hidden="true">
+ <svg viewBox="0 0 640 200" fill="none" stroke="#a39880" strokeWidth="2">
+ <path className="survey" pathLength="1" d="M12 160V28h140v45h75V28h150v45h60V28h180v135h-99v-38h-70v38H281v-38h-75v38H12"/>
+ <path id="route-line" d="M25 132Q70 40 136 89T273 86T420 93T606 85" stroke="#bf481d" strokeDasharray="5 6"/>
+ </svg>
+ <div className="driver" dangerouslySetInnerHTML={{__html:drawing("unmanned-ground-vehicle")}}/>
+ </div>
+ </section></div>
 }

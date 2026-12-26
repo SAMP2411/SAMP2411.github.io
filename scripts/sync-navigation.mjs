@@ -2,6 +2,7 @@ import { readFile, writeFile, readdir, copyFile } from "node:fs/promises";
 import { navigation } from "../src/lib/navigation.ts";
 import { PROJECTS } from "../src/lib/portfolio-data.ts";
 
+import { drawing } from "../src/lib/drawings.ts";
 const assets = '<link rel="stylesheet" href="/navigation.css"><script defer src="/navigation.js"></script>';
 const header = path => '<header class="global-header">' + navigation(path) + '</header>';
 const pages = (await readdir("public", { recursive: true })).filter(file => file.endsWith(".html"));
@@ -25,6 +26,17 @@ for (const file of pages) {
     const crumbs = '<nav class="case-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/projects.html">All projects</a><span aria-hidden="true">›</span><span aria-current="page">' + project.title + '</span></nav>';
     html = html.replace(/<nav class="(?:case-header-actions|case-crumbs)"[^>]*>[\s\S]*?<\/nav>|<a class="text-link" href="\.\.\/projects.html">← All projects<\/a>/, crumbs);
   }
+  html = html.replace(/<link rel="stylesheet" href="\/journal.css[^"]*">/g,"").replace("</head>", '<link rel="stylesheet" href="/journal.css"></head>');
+  html = html.replace(/<div class="plate">[\s\S]*?<\/div>/g,"");
+  if (project || path === "/404.html") {
+    const art = '<div class="plate">' + drawing(project?.slug || "lost") + '</div>';
+    html = html.replace("</h1>", "</h1>" + art);
+  }
+  html = html.replace(/<div class="card-visual">[\s\S]*?<\/div>/g, (block, offset) => {
+    const slug = html.slice(offset).match(/href="(?:\.\.\/)?project\/([^"]+)\.html"/)?.[1];
+    return slug ? '<div class="card-visual">' + drawing(slug) + '</div>' : block;
+  });
+  if(path === "/404.html") html = html.replaceAll('href="/index.html"', 'href="/"');
   await writeFile("public/" + file, html);
   await writeFile(file, html);
 }

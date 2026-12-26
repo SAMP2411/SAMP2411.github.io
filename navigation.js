@@ -51,3 +51,42 @@
   window.addEventListener("pageshow", close);
   markLocation();
 })();
+
+(() => {
+  const hero = document.querySelector('.companion');
+  if (!hero) return;
+  const path = document.querySelector('#route-line');
+  const driver = document.querySelector('.driver');
+  const survey = document.querySelector('.survey');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const enabled = () => !reduced.matches && document.documentElement.dataset.motion !== 'off';
+  const length = path.getTotalLength();
+  let frame = 0;
+  function drive() {
+    frame = 0;
+    const rect = path.ownerSVGElement.getBoundingClientRect();
+    const progress = enabled() ? Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight + rect.height))) : 0.5;
+    const point = path.getPointAtLength(length * progress);
+    driver.style.marginLeft = point.x / 6.4 + '%';
+    driver.style.marginTop = point.y / 6.4 + '%';
+    survey.style.strokeDasharray = '1';
+    survey.style.strokeDashoffset = enabled() ? String(1-progress) : '0';
+    driver.querySelectorAll('.spokes').forEach(wheel => wheel.setAttribute('transform', 'rotate(' + progress * 1080 + ')'));
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(drive);
+  }
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  reduced.addEventListener('change', schedule);
+  hero.addEventListener('click', schedule);
+  addEventListener('pointermove', event => {
+    if (!enabled()) return;
+    const box = hero.getBoundingClientRect();
+    if (box.bottom < 0) return;
+    const x = Math.max(-1, Math.min(1, (event.clientX-box.left)/box.width*2-1));
+    hero.style.setProperty('--look', x*10+'px');
+    hero.style.setProperty('--tilt', x*9+'deg');
+  }, {passive:true});
+  drive();
+})();

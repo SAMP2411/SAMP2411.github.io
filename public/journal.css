@@ -1,0 +1,66 @@
+@font-face{font-family:Fraunces;src:url(/fraunces.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(/figtree.woff2);font-weight:300 900;font-display:swap}
+html:root,html.dark{color-scheme:light;--ink:#faf5e9;--paper:#322920;--panel:#fffaf0;--panel2:#f5ead7;--lime:#ae4018;--line:#d5c6ae;--muted:#675b4e;--background:var(--ink);--foreground:var(--paper);--primary:var(--lime);--primary-foreground:white;--border:var(--line);--signal:var(--lime);--muted-foreground:var(--muted);--font-sans:Figtree,sans-serif;background:var(--ink);color:var(--paper)}
+html body,body header.global-header{font-family:Figtree,sans-serif;background:var(--ink);color:var(--paper);border-color:var(--line)}
+body :is(h1,h2,h3,.display,.nav-inner .nav-brand){font-family:Fraunces,Georgia,serif;font-weight:510;letter-spacing:-.045em;text-transform:none;line-height:1.04;text-wrap:balance}
+body em,.nav-inner .nav-brand,body .meta,body .card-domain,body .resume-project .resume-domain{color:var(--lime)}
+body .meta,.project-tile-stack,.project-filter-count{font:600 .78rem/1.5 Figtree;letter-spacing:.08em;text-transform:uppercase}
+body :is(p,li,figcaption,.project-status,.card-summary,.resume-project .resume-stack,.experience-company,.case-meta,.case-nav a,.social-links a,.card-title,.tags li,.experience-body p,.resume-page .tags li){color:var(--paper)}
+body :is(.nav-panel,.project-card,.resume-project,.case-meta span,.domain-card,.case-visual,.card-visual,.contact-panel,dialog,.case-section details,.experience-item,.tags li,.view-switch,.explorer-toolbar button,.case-nav,.case-section code,.case-section pre),body .explorer-toolbar .view-switch,body #global-links.is-open{background:var(--panel);color:var(--paper);border-color:var(--line);box-shadow:none}
+body .nav-panel{box-shadow:0 12px 30px #51371718}
+body #global-links :is(a,summary):hover,body #global-links [aria-current],body #global-links .nav-current,body .case-crumbs a,body .case-crumbs,body .nav-panel p,body .explorer-toolbar legend,body .text-link{color:var(--lime)}
+body #global-links .nav-resume,body .nav-hamburger,body .button.primary,body .explorer-toolbar button[aria-pressed=true],body .explorer-toolbar .view-switch button[aria-pressed=true],.project-filter.is-active{background:var(--lime);color:white;border-color:var(--lime)}
+body #global-links .nav-resume:hover{color:white}
+body .case-visual:before,body .case-visual:after,body .section:before,body .case-section:before{display:none}
+body .case-visual img{animation:none}
+body :focus-visible{outline:2px solid var(--lime)!important;outline-offset:3px}
+#top,#direction{width:min(1280px,92%);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:clamp(44px,7vw,100px) 0;gap:3vw}
+#top{min-height:calc(95svh - 65px)}
+#hero-title{font-size:clamp(4rem,10vw,9rem);line-height:.91;letter-spacing:-.07em}
+#hero-title em{display:block;padding-left:.3em}
+body .ulink{text-decoration:underline;text-underline-offset:.25em}
+.companion{text-align:center}.companion button,.project-filter{border:1px solid var(--line);border-radius:100px;padding:10px 16px;cursor:pointer}
+.sketch,.trail>svg{width:100%;display:block}
+.sensor,.joint,.beam{transform-box:fill-box;transform-origin:center bottom;transition:transform .32s ease}
+.sensor{transform:translate(var(--look,0px),0) rotate(var(--tilt,0deg))}
+.trail{position:relative}.driver{width:24%;position:absolute;top:0;left:0;transform:translate(-50%,-88%);margin-top:16%;margin-left:50%}
+.plate{float:right;width:min(36%,400px);margin:0 0 16px 30px}
+.case-header:after,.prose:after{content:"";clear:both;display:block}
+#about,#work,#experience,#contact{border-top:1px solid var(--line)}
+.project-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.project-tile,.experience-card{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:clamp(18px,2vw,32px)}
+.project-tile-link{display:block}.project-tile h3,.experience-card h3{font-size:clamp(1.55rem,2.1vw,2.25rem);margin:.5em 0}
+.project-tile-stack,.project-filter-bar,.project-tile-open{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.project-tile-open{color:var(--lime);font-weight:650}.project-tile-open svg{width:17px}
+.project-filter span{margin-left:6px}.project-tile-stack li{color:var(--muted)}
+body .compact-projects:not(.gallery-view) .card-visual{display:grid;align-items:center}
+body .card-visual .sketch{max-height:300px}
+@media(max-width:760px){#top,#direction{grid-template-columns:1fr;width:90%;gap:26px}#hero-title{font-size:18vw}.companion{max-width:340px;margin:auto;width:100%}.plate{float:none;width:85%;margin:16px auto}body .case-header h1{font-size:clamp(2rem,10vw,4rem);overflow-wrap:anywhere}}
+@view-transition{navigation:auto}
+@keyframes settle{from{opacity:.82;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes scan{to{transform:rotate(30deg)}}
+@keyframes blink{50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-motion=off]) .beam{animation:scan 2.4s ease-in-out infinite alternate;transform-origin:right center}
+html:not([data-motion=off]) .companion .sketch{animation:blink 4s ease-in-out infinite}
+html:not([data-motion=off]) :is(.project-tile,.project-card,.plate):is(:hover,:focus-within) .sketch{transform:translateY(-5px) rotate(-2deg)}
+.sketch{transition:transform .35s ease}
+:is(.project-tile,.project-card,.plate):is(:hover,:focus-within) .joint{transform:rotate(9deg)}
+::view-transition-new(root){animation:settle .24s ease-out}::view-transition-old(root){animation:none}
+@supports(animation-timeline:view()){html:not([data-motion=off]) :is(h2,.project-card,.project-tile,.resume-project){animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::view-transition-old(root),::view-transition-new(root){transition:none!important;animation:none!important}}
+html[data-motion=off] *{animation:none!important;transition:none!important}
+body .resume-page .resume-project .resume-stack,body .resume-project .resume-stack,body .resume-page .experience-company,body .nav-panel p,body .project-card .project-status,body .case-content p,body .case-meta span,body .card-body .tags li,body .resume-project p{color:var(--muted)}
+body .case-header,body .page-header{display:flow-root}
+body .project-card[hidden]{display:none!important}
+body .project-tile,.resume-project,.case-header,.card-body{overflow-wrap:anywhere}
+body .resume-page .resume-project h3,body .resume-project h3{margin:.5rem 0 1rem}
+body .case-header h1,body .page-header h1{font-family:Fraunces,Georgia,serif;font-weight:510}
+body .project-tile .meta{color:var(--lime)}
+body .case-visual,body .case-section,body .project-card,body .case-section details,body .project-card .tags li{border-color:var(--line)}
+body .resume-project .resume-domain,body .case-content a,body .case-crumbs a{color:var(--lime)}
+body .global-header .nav-brand{color:var(--lime)}
+body .project-tile .sketch{max-height:260px}
+@media(prefers-reduced-motion:reduce){.companion button{display:none}html:root{scroll-behavior:auto!important}}
+@media print{.plate,.companion,.trail{display:none}}
