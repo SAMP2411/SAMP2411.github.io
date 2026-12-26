@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
   FEATURES,
@@ -10,6 +11,22 @@ import {
   type Project,
 } from "@/lib/portfolio-data";
 import { SectionHead } from "./Sections";
+
+const photoNames: Record<string, string> = {
+  "turtlebot3-navigation": "TurtleBot3 Navigation",
+  "distributed-state-estimation": "State Estimation",
+  "ur10-manipulator": "UR10 Control",
+  "telepresence-robot": "Telepresence Robot",
+  "so101-robot-learning": "SO-101 Learning",
+  "rst-hackathon": "Vision-Guided Arm",
+  "autonomous-industrial-inspection-robot": "Inspection Robot",
+  "robot-fleet-observability-platform": "Fleet Monitoring",
+  "industrial-robot-operations-intelligence": "Robot Operations",
+  "offline-face-recognition": "Face Recognition",
+  "iiot-anomaly-detector": "IIoT Anomaly Detection",
+  "unmanned-ground-vehicle": "Ground Vehicle",
+  "competitive-robotics": "Competitive Robotics",
+};
 
 /** Image-led project gallery; each card wipes to its architecture artwork on hover. */
 function ProjectGallery({ projects }: { projects: Project[] }) {
@@ -26,9 +43,13 @@ function ProjectGallery({ projects }: { projects: Project[] }) {
 }
 
 function Feature({ plate, project, index }: { plate: Plate; project: Project; index: number }) {
+  const [preview, setPreview] = useState(false);
   return (
     <article
-      className="project-tile"
+      className={preview ? "project-tile previewing" : "project-tile"}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setPreview(true);
+      }}
       style={{ "--tile-index": index } as React.CSSProperties}
       onPointerMove={({ currentTarget: card, clientX, clientY, pointerType }) => {
         if (pointerType !== "mouse" || document.documentElement.dataset["motion"] !== "on") return;
@@ -39,7 +60,8 @@ function Feature({ plate, project, index }: { plate: Plate; project: Project; in
         card.style.setProperty("--ry", (x - 0.5) * 3.5 + "deg");
         card.style.setProperty("--spot", x * 100 + "% " + y * 100 + "%");
       }}
-      onPointerLeave={({ currentTarget }) => {
+      onPointerLeave={({ currentTarget, pointerType }) => {
+        if (pointerType === "mouse") setPreview(false);
         currentTarget.style.removeProperty("--rx");
         currentTarget.style.removeProperty("--ry");
         currentTarget.style.removeProperty("--spot");
@@ -50,14 +72,15 @@ function Feature({ plate, project, index }: { plate: Plate; project: Project; in
           className="project-tile-art"
           style={{ "--tile-image": `url("${plate.src}")` } as React.CSSProperties}
         >
-          <img
-            className="project-tile-reveal-image"
+          <span className="project-tile-reveal-image" aria-hidden="true">
+            <img className="size-full object-contain"
             src={`/assets/flowcharts/${project.slug}.svg`}
             alt=""
             aria-hidden="true"
             loading="lazy"
             decoding="async"
           />
+          </span>
           <img
             className="project-tile-image"
             src={plate.src}
@@ -73,6 +96,7 @@ function Feature({ plate, project, index }: { plate: Plate; project: Project; in
               <span key={slice} style={{ "--slice": slice } as React.CSSProperties} />
             ))}
           </div>
+          <span className="photo-name" aria-hidden="true">{photoNames[project.slug] ?? project.title}</span>
           <span className="project-tile-index meta">{String(index + 1).padStart(2, "0")}</span>
           <div className="project-tile-caption">
             <p className="meta">
@@ -91,6 +115,15 @@ function Feature({ plate, project, index }: { plate: Plate; project: Project; in
           </div>
         </div>
       </a>
+      <button
+        type="button"
+        className="flow-toggle"
+        aria-label={`Preview flowchart for ${project.title}`}
+        aria-pressed={preview}
+        onClick={() => setPreview(!preview)}
+      >
+        {preview ? "Photo" : "Flowchart"}
+      </button>
     </article>
   );
 }

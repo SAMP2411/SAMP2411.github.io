@@ -782,47 +782,47 @@ html[data-motion="off"] * {
 #work #index:after {
   content: none;
 }
-.project-tile:focus-within {
+.project-tile:has(.project-tile-link:focus-visible) {
   z-index: 2;
 }
-.project-tile:focus-within .project-tile-caption,
-.project-tile:hover .project-tile-caption {
+.project-tile:has(.project-tile-link:focus-visible) .project-tile-caption,
+.project-tile.previewing .project-tile-caption {
   opacity: 1;
   transform: translateY(0) translateZ(18px);
   pointer-events: auto;
 }
-.project-tile:focus-within .project-tile-image,
-.project-tile:hover .project-tile-image {
+.project-tile:has(.project-tile-link:focus-visible) .project-tile-image,
+.project-tile.previewing .project-tile-image {
   opacity: 0.12;
   transform: scale(1.045);
 }
-.project-tile:focus-within .project-tile-reveal-image,
-.project-tile:hover .project-tile-reveal-image {
+.project-tile:has(.project-tile-link:focus-visible) .project-tile-reveal-image,
+.project-tile.previewing .project-tile-reveal-image {
   opacity: 1;
   transform: scale(1);
 }
-.project-tile:focus-within .project-tile-shards span,
-.project-tile:hover .project-tile-shards span {
+.project-tile:has(.project-tile-link:focus-visible) .project-tile-shards span,
+.project-tile.previewing .project-tile-shards span {
   opacity: 1;
 }
-.project-tile:focus-within .project-tile-shards span:nth-child(1),
-.project-tile:hover .project-tile-shards span:nth-child(1) {
+.project-tile:has(.project-tile-link:focus-visible) .project-tile-shards span:nth-child(1),
+.project-tile.previewing .project-tile-shards span:nth-child(1) {
   transform: translateX(-118%) rotate(-3deg);
 }
-.project-tile:focus-within .project-tile-shards span:nth-child(2),
-.project-tile:hover .project-tile-shards span:nth-child(2) {
+.project-tile:has(.project-tile-link:focus-visible) .project-tile-shards span:nth-child(2),
+.project-tile.previewing .project-tile-shards span:nth-child(2) {
   transform: translateX(118%) rotate(2deg);
 }
-.project-tile:focus-within .project-tile-shards span:nth-child(3),
-.project-tile:hover .project-tile-shards span:nth-child(3) {
+.project-tile:has(.project-tile-link:focus-visible) .project-tile-shards span:nth-child(3),
+.project-tile.previewing .project-tile-shards span:nth-child(3) {
   transform: translateX(-118%) rotate(1deg);
 }
-.project-tile:focus-within .project-tile-shards span:nth-child(4),
-.project-tile:hover .project-tile-shards span:nth-child(4) {
+.project-tile:has(.project-tile-link:focus-visible) .project-tile-shards span:nth-child(4),
+.project-tile.previewing .project-tile-shards span:nth-child(4) {
   transform: translateX(118%) rotate(-2deg);
 }
-.project-tile:focus-within .project-tile-shards span:nth-child(5),
-.project-tile:hover .project-tile-shards span:nth-child(5) {
+.project-tile:has(.project-tile-link:focus-visible) .project-tile-shards span:nth-child(5),
+.project-tile.previewing .project-tile-shards span:nth-child(5) {
   transform: translateX(-118%) rotate(3deg);
 }
 #work,
@@ -890,19 +890,19 @@ html[data-motion="off"] * {
   padding-top: clamp(2rem, 5vw, 5rem);
 }
 @media (hover: hover) and (pointer: fine) {
-  html[data-motion="on"] .project-tile:hover,
-  html[data-motion="on"] .project-tile:focus-within {
+  html[data-motion="on"] .project-tile.previewing,
+  html[data-motion="on"] .project-tile:has(.project-tile-link:focus-visible) {
     transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-0.35rem);
   }
-  html[data-motion="on"] .project-tile:hover .project-tile-link,
-  html[data-motion="on"] .project-tile:focus-within .project-tile-link {
+  html[data-motion="on"] .project-tile.previewing .project-tile-link,
+  html[data-motion="on"] .project-tile:has(.project-tile-link:focus-visible) .project-tile-link {
     border-color: var(--primary);
     box-shadow:
       0 0 0 1px color-mix(in oklab, var(--primary) 55%, transparent),
       0 1rem 3.5rem #0008;
   }
-  html[data-motion="on"] .project-tile:hover .project-tile-image,
-  html[data-motion="on"] .project-tile:focus-within .project-tile-image {
+  html[data-motion="on"] .project-tile.previewing .project-tile-image,
+  html[data-motion="on"] .project-tile:has(.project-tile-link:focus-visible) .project-tile-image {
     filter: brightness(0.8) saturate(0.96);
   }
 }
@@ -920,20 +920,7 @@ html[data-motion="off"] * {
   .project-tile-caption h3 {
     font-size: clamp(1.2rem, 5vw, 1.65rem);
   }
-  .project-tile-caption {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-  .project-tile-image {
-    opacity: 1;
-  }
-  .project-tile-shards {
-    display: none;
-  }
-  .project-tile-reveal-image {
-    opacity: 0;
-  }
+  .project-tile-shards { display: none; }
   .project-tile-summary {
     margin-top: 0.55rem;
     font-size: 0.82rem;
@@ -1087,3 +1074,61 @@ html[data-motion="off"] .project-tile-caption {
     transform: translate3d(0, -0.2rem, 22px);
   }
 }
+
+/* Keep the diagram and case study copy in separate rows during the wipe. */
+.project-tile { container-type: inline-size; min-height: 23rem; }
+.project-tile-art { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #0c0f13; }
+.project-tile-art .project-tile-reveal-image {
+  position: relative;
+  grid-row: 1;
+  min-height: 0;
+  padding: 1.75rem .45rem 0;
+  background: transparent;
+}
+.project-tile-art .project-tile-caption { position: relative; grid-row: 2; padding-top: .4rem; }
+.project-tile:is(.previewing, :has(.project-tile-link:focus-visible)) .project-tile-image { opacity: 0; }
+.photo-name {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  padding: 3rem 1.2rem 1.2rem;
+  background: linear-gradient(transparent, #090b0ef2);
+  color: #f0eee7;
+  font-size: clamp(1.15rem, 5.4cqw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  transition: opacity .2s;
+}
+.photo-name::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-bottom: .6rem;
+  background: var(--primary);
+}
+.project-tile:is(.previewing, :has(.project-tile-link:focus-visible)) .photo-name { opacity: 0; }
+.flow-toggle {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  top: .4rem;
+  left: .55rem;
+  min-height: 44px;
+  padding: 0 .85rem;
+  border-radius: 2rem;
+  background: #0c0f13eb;
+  border: 1px solid #ceff3870;
+  color: var(--primary);
+  font-size: .8rem;
+}
+@media (any-pointer: coarse), (hover: none) {
+  .flow-toggle { display: block; }
+  .project-tile-art .project-tile-reveal-image { padding-top: 3.2rem; }
+}
+@container (max-width: 395px) {
+  .project-tile-caption .project-tile-stack { display: none; }
+  .project-tile-caption h3 { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .photo-name { transition: none; } }
+html[data-motion="off"] .photo-name { transition: none; }

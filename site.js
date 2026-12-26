@@ -5,6 +5,7 @@
   document.documentElement.dataset.motion = savedMotion === 'off' ? 'off' : 'on';
   const projectPath = location.pathname.match(/\/project\/([^/]+)\.html$/);
   if (projectPath) {
+    if (typeof IntersectionObserver !== "undefined") import("/flow.js");
     document.body.dataset.project = projectPath[1];
     const groups = {
       'turtlebot3-navigation': 'mobile',

@@ -111,6 +111,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         <link rel="stylesheet" href="/navigation.css" />
         <script defer src="/navigation.js" />
+        <script defer src="/flow.js" />
       </head>
       <body>
         <header className="global-header" dangerouslySetInnerHTML={{ __html: navigation("/") }} />
